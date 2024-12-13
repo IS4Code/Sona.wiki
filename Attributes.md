@@ -97,7 +97,7 @@ The following example shows several elements that support local attributes.
 let x = 0
 #method Description "A special function"
 function f(
-  #param Description "A special attribute"
+  #param Description "A special parameter"
   x
 ) end
 ```
@@ -108,7 +108,7 @@ function f(
 [<field: Description("A special variable")>]
 let x = 0
 
-let rec [<method: Description("A special function")>]f ([<param: Description("A special attribute")>]x) = ()
+let rec [<method: Description("A special function")>]f ([<param: Description("A special parameter")>]x) = ()
 ```
 
 </details>
