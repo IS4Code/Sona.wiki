@@ -86,7 +86,7 @@ The following example shows the specific locations a global attribute may be att
 
 ## Local attributes
 
-Local attributes attach to which code element they follow, and as such are applicable only when followed by a supported element, such as a variable, function, parameter, type, or similar. The supported targets are `item` (auto-picks the target), `type`, `method`, `property`, `return`, `param`, `field`, `event`, or `constructor`. The short `#:` syntax is synonymous with `#item`.
+Local attributes attach to whichever code element they follow, and as such are applicable only when followed by a supported element, such as a variable, function, parameter, type, or similar. The supported targets are `item` (auto-picks the target), `type`, `method`, `property`, `return`, `param`, `field`, `event`, or `constructor`. The short `#:` syntax is synonymous with `#item`.
 
 If a local attribute is attached to a declaration that may produce multiple applicable elements (such as `let` defining two or more variables), it is applied to all of them.
 
