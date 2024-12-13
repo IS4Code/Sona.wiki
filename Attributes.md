@@ -62,7 +62,7 @@ let a = 1
 
 Global attributes are not attached to any particular element declared in the code, rather they attach to the program as a whole. A global attribute must use the targeted syntax, with <code><i>target</i></code> being one of `program` (auto-picks the proper program element to attach to), `entry` (the main entry method), `assembly`, or `module`.
 
-Global attributes may only be placed among top-level statements (but they are not statements themselves). They are not allowed in other locations.
+Global attributes may be placed only among top-level statements (but they are not statements themselves). They are not allowed in other locations.
 
 ### Examples
 The following example shows the specific locations a global attribute may be attached to.
