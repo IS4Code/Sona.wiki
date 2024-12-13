@@ -65,7 +65,7 @@ The package name is a string in a particular format understood by the interprete
 
 ### Examples
 The following example references two packages, one from disk and another from NuGet:
-```js
+```lua
 require "Extensions.dll"
 require "nuget: Newtonsoft.Json"
 ```
@@ -89,7 +89,7 @@ include_statement:
 ```
 ### Examples
 The following example includes a file and uses a function from it:
-```js
+```lua
 include "path/Script.ext"
 Script.func()
 ```
