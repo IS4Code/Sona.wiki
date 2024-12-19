@@ -9,6 +9,7 @@ Aside from a few exceptions, the syntax does not distinguish between whitespace 
 The exceptions where whitespace is significant are:
 * Normal strings may not cross a newline in the source file. The newline must be expressed as `\r\n` or `\n`, `Environment.NewLine`, or verbatim strings must be used. Note that all of these options yield different results ‒ `\r\n`/`\n` force a particular line ending sequence (Windows/network or Linux), `Environment.NewLine` uses the target environment's sequence, while verbatim strings use the exact sequence used in the file, usually one used by the platform where it was produced.
 * Directives operate in a mode where *all* whitespace is significant ‒ newline is used to end the directive, while other whitespace (spaces, tabs, or form feed) is used to separate arguments within a directive. This may be avoided by using parentheses, which switch to the normal parsing mode ‒ for example, `#item attr 1 +2` is interpreted as having 2 parameters, while `#item attr (1 +2)` does not treat the space as a separator.
+* Line comments (`//`) terminate at the end of the line. The newline itself is not a part of the comment.
 #### Semicolons are optional
 Each statement may be terminated by exactly one semicolon, but there is generally no need for that unless in very specific scenarios:
 * Like in Lua, there is a situation where parentheses could be interpreted as a function call:
