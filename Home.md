@@ -177,4 +177,16 @@ end)</pre></td>
 <td><code>const x = y</code></td>
 <td><code>[&lt;Literal&gt;] let x = y</code></td>
 </tr>
+<tr>
+<th>Raising an error message</th>
+<td><code>error("abc")</code></td>
+<td><code>throw "abc"</code></td>
+<td><code>failwith "abc"</code></td>
+</tr>
+<tr>
+<th>Raising an exception</th>
+<td><i>not natively</i></td>
+<td><code>throw obj</code></td>
+<td><code>raise obj</code></td>
+</tr>
 </table>
