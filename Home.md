@@ -29,7 +29,7 @@ While Sona closely resembles Lua, there are a couple of significant differences 
 Despite being transpiled to F#, Sona tries to be more than just an alternative F# syntax, with a couple of significant differences in addition to the syntactical relation to a different language:
 * F#'s constructs push the programmer towards immutability, e.g. `let mutable` is longer than `let`. In Sona, both approaches are equally viable, offering both `var` and `let` to one's preference.
 * F# functions come in two styles: tupled form (`f(x, y, z)`) and curried form (`f x y z`), the latter being the recommended form for F# functions (since it is just passing arguments to functions one by one). Unlike F#, currying does not happen automatically in Sona, as normal function parameters/arguments correspond to the tupled syntax in F#, since the parentheses are mandatory for multiple arguments and normal .NET methods are imported this way anyway. This would require calling curried functions like `f(x)(y)(z)`, but a new syntax is introduced: `f(x; y; z)` which makes calling F# functions neater. Currying is still possible with an explicit syntax using the `&` operator.
-* There is little to no operator overloading in F#, instead using custom operators when necessary. Sona keeps the number of operators relatively small, merging F#'s `^`, `@`, and `..` into `..`, or `|>`, and `|||` into `|`.
+* There is little to no operator overloading in F#, instead using custom operators when necessary. Sona keeps the number of operators relatively small, merging F#'s `^`, `@`, and `..` into `..`, or `|>` and `|||` into `|`.
 * Sona provides `return`, `break`, and `continue`, not present in F# (there is `return` but it behaves differently).
 
 Additional differences are summarized in the table below:
@@ -60,14 +60,20 @@ Additional differences are summarized in the table below:
 <tr>
 <th>Asynchronous programming</th>
 <td>through coroutines</td>
-<td><code>async</code></td>
-<td><code>async</code></td>
+<td><code>async</code> keyword</td>
+<td><code>async</code> computation expression</td>
+</tr>
+<tr>
+<th>Metaprogramming</th>
+<td>metatables</td>
+<td><i>through F#</i></td>
+<td>type providers</td>
 </tr>
 <tr>
 <th>Environment</th>
 <td>global and local</td>
-<td>universal</td>
-<td>universal</td>
+<td>local</td>
+<td>local</td>
 </tr>
 <tr><th colspan="4">Syntax</th></tr>
 <tr><th>Feature</th><th>Lua</th><th>Sona</th><th>F#</th></tr>
@@ -81,7 +87,7 @@ Additional differences are summarized in the table below:
 <th>Semicolons</th>
 <td>optional statement terminators</td>
 <td>optional statement terminators</td>
-<td>alternative statement separators (instead of newline)</td>
+<td>alternative expression separators (instead of newline)</td>
 </tr>
 <tr>
 <th>Line comments</th>
