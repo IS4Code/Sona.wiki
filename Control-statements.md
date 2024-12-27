@@ -24,7 +24,13 @@ A control statement can be *syntactically* placed in a specific category based o
 * *Conditional*, if *some* paths contain a returning statement and among the other paths at least one is not terminating, or *some* paths contain a conditional statement.
 * *Free*, if not in any other category.
 
-The recursive nature of these rules is important to be able to bypass syntactic restrictions on normal statements, for example `throw` and `do throw end` are both considered terminating. The overall distinction is necessary to maintain because F# does not support exiting a block natively, and so all such blocks need to be rewritten in a semantically equivalent form without any unsupported statements:
+The recursive nature of these rules is important to be able to bypass syntactic restrictions on normal statements, for example `throw` and `do throw end` are both considered terminating.
+
+The final category of a statement can be also determined by first setting up all paths going through it as terminating, and gradually replacing any terminating path with one of a different kind. This is illustrated in the following image; O corresponds to adding an open path, R to a returning path, and I to an interrupting path:
+
+![Control statements categories](/IS4Code/Sona/wiki/Control-statements-categories.svg)
+
+The overall distinction is necessary to maintain because F# does not support exiting a block natively, and so all such blocks need to be rewritten in a semantically equivalent form without any unsupported statements:
 * Free statements do not affect the flow of code in any way, and do not require any special behaviour.
 * The trailing statements of returning, interrupting, and terminating statements are *ignored*. While they are treated during compilation as any other piece of code, they do not participate in any relevant execution paths.
 * Terminating statements are regarded as able to produce a value of any type (by virtue of never returning). A function ending with a terminating statement is thus also able to produce a value of any type. They also act as a sort of "wildcard", by acting as returning or interrupting when necessary.
