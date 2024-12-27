@@ -18,19 +18,21 @@ if_statement:
 
 A control statement can be *syntactically* placed in a specific category based on all execution paths going through the statement, including all the immediate statements following it (the *trailing* statements):
 * *Terminating*, if *all* paths contain `throw` or another terminating statement, and do not go through a `try` statement that may catch the exception.
-* *Returning*, if *some* paths contain `return` or another returning statement, and all other paths contain a terminating statement.
-* *Interruptible*, if *some* paths contain `break` or `continue` or another interruptible statement, unless the path goes through a control statement to which the interruptible statement pertains, and all other paths are open or contain a terminating statement.
+* *Interrupting*, if *some* paths contain `break` or `continue` or another interrupting statement, unless the path goes through a control statement to which the interruptible statement pertains, and all other paths contain a terminating statement.
+* *Returning*, if *some* paths contain `return` or another returning statement, and all other paths contain a terminating or interrupting statement.
+* *Interruptible*, if *some* paths contain an interrupting statement and at least one other path is open, or *some* paths contain an interruptible statement. The other paths are open or contain a terminating statement.
 * *Conditional*, if *some* paths contain a returning statement and among the other paths at least one is not terminating, or *some* paths contain a conditional statement.
 * *Free*, if not in any other category.
 
-The recursive nature of these rules is important to bypass syntactic restrictions on normal statements, for example `throw` and `do throw end` are both considered terminating. The overall distinction is necessary to maintain because F# does not support exiting a block natively, and so all such blocks need to be rewritten in a semantically equivalent form without any unsupported statements:
+The recursive nature of these rules is important to be able to bypass syntactic restrictions on normal statements, for example `throw` and `do throw end` are both considered terminating. The overall distinction is necessary to maintain because F# does not support exiting a block natively, and so all such blocks need to be rewritten in a semantically equivalent form without any unsupported statements:
 * Free statements do not affect the flow of code in any way, and do not require any special behaviour.
-* The trailing statements of returning and terminating statements are *ignored*. While they are treated during compilation as any other piece of code, they do not participate in any relevant execution paths.
-* Terminating statements are regarded as able to produce a value of any type (by virtue of never returning). A function ending with a terminating statement is thus also able to produce a value of any type. They also act as a sort of "wildcard", by acting as returning when necessary.
+* The trailing statements of returning, interrupting, and terminating statements are *ignored*. While they are treated during compilation as any other piece of code, they do not participate in any relevant execution paths.
+* Terminating statements are regarded as able to produce a value of any type (by virtue of never returning). A function ending with a terminating statement is thus also able to produce a value of any type. They also act as a sort of "wildcard", by acting as returning or interrupting when necessary.
 * Returning statements always produce a single value. A function ending with a returning statement is thus able to get its value from it directly.
-* Interruptible statements affect the behaviour of enclosing statements, and require similar handling as returning or conditional statements, but do not have effect outside the control statement they relate to. While it is possible to further differentiate between interrupting and conditionally interrupting statements, the former is generally not useful, and so a single category is used for statements that always end on `break`/`continue` as well as those that have other paths, as control blocks generally need to be modified to provide support for interruption (or returning).
+* Interrupting statements affect the behaviour of enclosing statements, and require similar handling as returning statements, but do not have effect outside the control statement they relate to. Importantly, mixing returning and interrupting statements makes the whole statement returning ‒ the reason is that `return` already needs to interrupt a block and so covers everything `break` must be able to do, while interrupting statements do not affect outside statements when contained in control statements they affect, unlike `return`.
+* Interruptible and conditional statements are the open versions of interrupting and returning statements, respectively, containing at least one open path.
 
-Note that the placement of a statement in one of these categories depends on *syntactical* analysis, not semantic. This means that the mere presence/absence of `return`, `throw` or similar within the relevant parts of the statement is the sole deciding factor, not information that could be derived from types, constants, or similar static analysis.
+Note that the placement of a statement in one of these categories depends on *syntactical* analysis, not semantic. This means that the mere presence/absence of `return`, `throw` or similar within the relevant parts of the statement is the sole deciding factor, not information that could be derived from types, constants, or similar.
 
 ### Examples
 ```lua
