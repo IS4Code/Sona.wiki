@@ -28,7 +28,7 @@ The recursive nature of these rules is important to be able to bypass syntactic 
 
 The final category of a statement can be also determined by first setting up all paths going through it as terminating, and gradually replacing any terminating path with one of a different kind. This is illustrated in the following image; O corresponds to adding an open path, R to a returning path, and I to an interrupting path:
 
-![Control statements categories](/IS4Code/Sona/wiki/Control-statements-categories.svg)
+[[/images/Control-statements-categories.svg|Control statements categories]]
 
 The overall distinction is necessary to maintain because F# does not support exiting a block natively, and so all such blocks need to be rewritten in a semantically equivalent form without any unsupported statements:
 * Free statements do not affect the flow of code in any way, and do not require any special behaviour.
