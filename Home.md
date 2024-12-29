@@ -138,8 +138,8 @@ end)</pre></td>
 <tr>
 <th>Anonymous records</th>
 <td>as tables: <code>{x = a, y = b, z = c}</code></td>
-<td><code>class</code>|<code>struct {x = a, y = b, z = c}</code></td>
-<td><code>struct</code>? <code>{| x = a; y = b; z = c |}</code></td>
+<td><code>class｜struct {x = a, y = b, z = c}</code></td>
+<td><code>［struct］{| x = a; y = b; z = c |}</code></td>
 </tr>
 <tr>
 <th>Inequality</th>
@@ -152,6 +152,18 @@ end)</pre></td>
 <td><code>..</code></td>
 <td><code>..</code> or <code>+</code></td>
 <td><code>+</code> or <code>^</code></td>
+</tr>
+<tr>
+<th>C-style format</th>
+<td><code>%+.2f</code></td>
+<td><code>{x:+.2f}</code></td>
+<td><code>%+.2f{x}</code></td>
+</tr>
+<tr>
+<th>.NET-style format</th>
+<td><i>not natively</i></td>
+<td><code>{x:0.##}</code></td>
+<td><code>{x:``0.##``}</code></td>
 </tr>
 <tr>
 <th>Dynamic member access</th>
