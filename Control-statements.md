@@ -1,7 +1,18 @@
 Control statements alter the flow of code and affect the execution of other statements.
 
+## `do`
+The `do` statement takes a single block and executes it. The `do` keyword is also found as a part of other statements where it separates a block from the rest of the statement, in collection expressions to enable `yield`, and in the `inline do` expression.
+
+### Syntax
+```antlr
+do_statement:
+  'do'
+    statements
+  'end';
+```
 
 ## `if`
+The `if` statement evaluates a series of conditions and executes the first branch where the condition is `true`, or the `else` branch, if present.
 
 ### Syntax
 ```antlr
@@ -10,9 +21,50 @@ if_statement:
     statements
   ('elseif' expression 'then'
     statements)*
-  ('else' statements),
+  ('else'
+    statements),
   'end';
 ```
+
+## `while`
+The `while` statement repeatedly executes a block in a loop while a condition is `true`. The condition is re-evaluated upon each entry into the loop. Inside the statement, `break` and `continue` may be used to skip the rest of the block and exit the statement or re-enter it from the beginning, respectively.
+
+### Syntax
+```antlr
+while_statement:
+  'while' expression 'do'
+    statements
+  'end';
+```
+
+A special version of the statement, `while true do` or `while(true)do`, can be used to loop forever, unless the loop is interrupted or an exception is thrown. This version may be regarded as terminating.
+
+## `repeat…until`
+The `repeat…until` statement is similar to `while`, but evaluates the condition after the body is executed, and only exits the loop if the condition is `false`. It is possible to use variables created within the body in the condition.
+
+### Syntax
+```antlr
+repeat_statement:
+  'repeat'
+    statements
+  'until' expression;
+```
+
+## `for…in`
+The `for…in` statement iterates over all elements in a given sequence, repeatedly executing the block with a given variable set to each element of the sequence.
+
+### Syntax
+```antlr
+for_statement:
+  'for' variable 'in' (
+    expression |
+    expression '..' expression ('by' expression)
+  ) 'do'
+    statements
+  'end';
+```
+
+The `..` version is preferred when the expression is formed by `..`, in which case the loop iterates over a range from the left operand to the right one, optionally with a given amount to skip (1 by default). This interpretation is used even when the `..` operator would not denote a range (but concatenation) of the operands, in which case wrapping the operation into parentheses is necessary.
 
 ## Syntactic categories
 
