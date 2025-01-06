@@ -60,7 +60,7 @@ Additional differences are summarized in the table below:
 <tr>
 <th>Asynchronous programming</th>
 <td>through coroutines</td>
-<td><code>async</code> keyword</td>
+<td><code>inline async do</code> or <code>async function</code></td>
 <td><code>async</code> computation expression</td>
 </tr>
 <tr>
