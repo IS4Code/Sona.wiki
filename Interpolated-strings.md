@@ -50,4 +50,4 @@ The last component, after `:`, is the format specification. It takes one of the 
   * The `:` specifier is allowed only between other time specifiers.
   * The `/` specifier is allowed only between other date specifiers.
   * The `%` character must not appear at the end of the format.
-  * The `\` character is used to the character that follows, and must not follow a non-escaped `%` character.
+  * The `\` character is used to the character that follows, and is allowed in all positions except when immediately following a non-escaped `%` character.
