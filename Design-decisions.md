@@ -23,4 +23,11 @@ In the traditional view, text files consist of a sequence of lines, each termina
 
 In F#, both normal and verbatim strings may freely contain any newline characters with no special handling. There is however another option ‒ to ascribe different meaning to both kinds of strings in a way that is consistent with their purpose.
 
-Verbatim strings shall interpret newline characters (`\r` and `\n`) literally, as any normal string character, like in F# and C#. In normal strings, however, a newline sequence shall be interpreted as a line terminator in the *compiler*'s environment, using whichever character sequence [`Environment.NewLine`](https://learn.microsoft.com/cs-cz/dotnet/api/system.environment.newline) reports. This is beneficial, as due to the interpreted nature of the language, the compiler's environment is usually the same as the target environment, and thus normalizing the line endings is beneficial for the consistency of behaviour of code coming from sources with improper normalization.
+Verbatim strings shall interpret newline characters (`\r` and `\n`) literally, as any normal string character, like in F# and C#. In normal strings, however, a newline sequence shall be interpreted as a line terminator in the *compiler*'s environment, using whichever character sequence [`Environment.NewLine`](https://learn.microsoft.com/cs-cz/dotnet/api/system.environment.newline) reports. This is beneficial, as due to the interpreted nature of the language, the compiler's environment is usually the same as the target environment, and thus normalizing the line endings improves consistency of behaviour of code coming from sources with improper normalization.
+
+## Syntax of types
+_Problem: What syntax to pick to express compound types?_
+
+In F#, the types of expressions are usually written in a very different way from the expressions that produce them. For example, `fun (x, y) z -> ()` creates a value of type `_ * _ -> _ -> unit`.
+
+To keep the syntax clearer, the types of functions, tuples, and similar shall be denoted in a way that matches the corresponding expressions, for example the type of `(0, 1)` is `(int, int)`, the type of `function(x: int): int` is `function(int): int`, and so on.
