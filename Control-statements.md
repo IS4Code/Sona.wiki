@@ -66,6 +66,47 @@ for_statement:
 
 The `..` version is preferred when the expression is formed by `..`, in which case the loop iterates over a range from the left operand to the right one, optionally with a given amount to skip (1 by default). This interpretation is used even when the `..` operator would not denote a range (but concatenation) of the operands, in which case wrapping the operation into parentheses is necessary.
 
+## `switch`
+The `switch` statement matches the result of an expression against a set of patterns, denoted by `case`, entering the first block corresponding to a matching pattern.
+
+### Syntax
+```antlr
+switch_statement:
+  'switch' expression
+  ('case' pattern ('when' expression)? 'do'
+    statements)+
+  ('else'
+    statements)?
+  'end';
+```
+
+Each `case` branch may also have a corresponding `when` clause, containing an additional condition for successful match. The condition may use variables declared in the pattern. The statement may end with an `else` branch, which is entered if no other `case` was successful.
+
+Within a `case` or `else` branch, the `continue` statement together with an expression may be used to match a different value against the same patterns, re-entering the statement. Other occurrences of `continue` or `break` are an error.
+
+## `try`
+The `try` statement executes a given block and handles exceptions thrown within the block.
+
+### Syntax
+```antlr
+try_statement:
+  'try'
+    statements
+  ('case' pattern ('when' expression)? 'do'
+    statements)*
+  ('else'
+    statements)?
+  ('finally'
+    statements)?
+  'end';
+```
+
+The `case` and `else` branches have the same interpretation as in `switch`, but match the exception raised by the main body of the statement. The `finally` branch is executed in all situations upon leaving the statement, regardless of an exception being thrown.
+
+At least one of the `case`, `else`, or `finally` branches must be present.
+
+Within `try` and `finally`, the `break` and `continue` statements are permitted and control of the enclosing statement that supports them. Within `case` or `else`, only the `continue` statement with an expression is permitted, accepting an `Exception` value.
+
 ## Syntactic categories
 
 A control statement can be *syntactically* placed in a specific category based on all execution paths going through the statement, including all the immediate statements following it (the *trailing* statements):
