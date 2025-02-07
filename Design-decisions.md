@@ -24,14 +24,9 @@ _Rationale_: In the traditional view, text files consist of a sequence of lines,
 ## Statements as expressions and expressions as statements
 _Problem_: To what degree should expressions and statements be interchangeable?
 
-_Decision_: Arbitrary expressions shall be usable as statements only when enclosed in parentheses, with the exception of member expressions (those that are a part of a function call or assignment). Statements shall be usable within expressions only when the parent expression establishes a new "execution context", and the statement encloses one or many blocks, i.e. control statements after `inline` or inside sequence expressions. Simple assignment is allowed as an expression only in parentheses.
+_Decision_: Arbitrary expressions shall be usable as statements only when enclosed in parentheses, with the exception of member expressions (those that are a part of a function call or assignment). Statements shall be usable in place of expressions only when the parent expression establishes a new "execution context", and the statement encloses one or many blocks, i.e. control statements after `inline` or inside sequence expressions. Simple assignment is allowed as an expression only in parentheses.
 
 _Rationale_: In dynamically-typed languages like Lua, sole expressions are generally an error when used in a statement position, as they may have no side effects to be observed, and thus could likely be a mistake. In F#, however, the type system detects when an expression has an unobserved result, and thus prevents these mistakes. Nevertheless, there should not be an overlap in the syntax of expressions and statements anyway, as it may lead to unexpected look-aheads (e.g. a `function` declaration could also be used as an expression), thus, in situations when F#-style operators are used, they should be wrapped in parentheses. A simple name must be usable as a statement to allow custom operations in computations. Arbitrary statements in unexpected places are generally not much usable and result in overly complicated code, plus statements like `return`, `break`, and `continue` would require deconstructing the whole expressions.
-
-## Syntax of types
-_Problem_: What syntax to pick to express compound types? In F#, the types of expressions are usually written in a very different way from the expressions that produce them. For example, `fun (x, y) z -> ()` creates a value of type `_ * _ -> _ -> unit`.
-
-_Decision:_ To keep the syntax clearer, the types of functions, tuples, and similar shall be denoted in a way that matches the corresponding expressions, for example the type of `(0, 1)` is `(int, int)`, the type of `function(x: int): int` is `function(int): int`, and so on.
 
 ## Currying or tuples for calls
 _Problem_: Should function calls correspond to the currying (`f 1 2 3`) or tuple (`f(1, 2, 3)`) form? In F#, the curried form is more commonly used for functions to improve composition, while the tuple form is used for methods.
@@ -46,6 +41,18 @@ _Problem_: What syntax should be reserved for the construction of lists, arrays,
 _Decision_: Distinct syntax shall be used only for the two basic .NET types ‒ arrays (`[…]`) and enumerables (`{…}`, resembling that of records). `{}` shall denote an empty sequence.
 
 _Rationale_: The list is the go-to collection type in F#, used for aggregating values of arbitrary quantity. However, it does not interact well with the .NET ecosystem as a whole, and is less performant than arrays. For the sake of simplicity, list should be relegated to a second-class citizen, freeing up the `[…]` syntax to be used for arrays, which benefit from optimized construction more than list does. Thanks to the elision of parentheses in simple function calls, `List.ofSeq{…}` can be used to construct a list explicitly, maintaining a readable syntax even for custom collection types (the implementation of `List.ofSeq` uses optimized construction, so the only incurred cost is that of enumeration).
+
+## Short function call syntax
+_Problem_: In Lua, a function can be called without parentheses if the argument is a literal string or a table constructor. To what extent should this syntax be retained?
+
+_Decision_: Parentheses shall be omittable only when the argument is a sequence, record, or a string/character literal, and only when following an identifier.
+
+_Rationale_: The syntax is beneficial for calling "constructor functions" like `utf8"xyz"` or `list{1, 2, 3}` without parentheses, however, it could also be confusing ‒ Lua allows constructs like `f{}{}{}` as a chain of calls, but there are situations where this syntax could be ambiguous, such as `f(){X = y} = z`. Because curried calls can already be specified in another way (`f({}; {}; {})`), it is better to limit this syntax only to places where a function call can be clearly identified. For consistency, this omission should be enabled only in situations when the argument is delimited by special characters; parentheses should be used in all other situations.
+
+## Syntax of types
+_Problem_: What syntax to pick to express compound types? In F#, the types of expressions are usually written in a very different way from the expressions that produce them. For example, `fun (x, y) z -> ()` creates a value of type `_ * _ -> _ -> unit`.
+
+_Decision:_ To keep the syntax clearer, the types of functions, tuples, and similar shall be denoted in a way that matches the corresponding expressions, for example the type of `(0, 1)` is `(int, int)`, the type of `function(x: int): int` is `function(int): int`, and so on.
 
 ## Computation expressions
 _Problem_: How should F# computation expressions be exposed, in a way that is convenient yet general enough to be usable for `async`, `task`, `query`, `option`, and other commonly used workflows?
