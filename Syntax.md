@@ -7,8 +7,8 @@ The lack of explicitness in operators sometimes needs to be balanced by explicit
 Aside from a few exceptions, the syntax does not distinguish between whitespace or depend on it for purposes other than separating tokens. It is very well possible to write a program or parts of it in a single line, without affecting any of the semantics.
 
 The exceptions where whitespace is significant are:
-* Normal strings may not cross a newline in the source file. The newline must be expressed as `\r\n` or `\n`, `Environment.NewLine`, or verbatim strings must be used. Note that all of these options yield different results ‒ `\r\n`/`\n` force a particular line ending sequence (Windows/network or Linux), `Environment.NewLine` uses the target environment's sequence, while verbatim strings use the exact sequence used in the file, usually one used by the platform where it was produced.
-* Directives operate in a mode where *all* whitespace is significant ‒ newline is used to end the directive, while other whitespace (spaces, tabs, or form feed) is used to separate arguments within a directive. This may be avoided by using parentheses, which switch to the normal parsing mode ‒ for example, `#item attr 1 +2` is interpreted as having 2 parameters, while `#item attr (1 +2)` does not treat the space as a separator.
+* Newlines in strings and verbatim strings differ. Verbatim strings use the exact sequence used in the file, usually one used by the platform where it was produced, while normal strings interpret it as the newline sequence used by the compiler's environment. If this behaviour is not desirable, the newline must be expressed as `\r\n`, `\n`, or `Environment.NewLine`. Note that all of these options yield different results ‒ `\r\n`/`\n` force a particular line ending sequence (Windows/network or Linux), while `Environment.NewLine` uses the target environment's sequence (which may be different from the compiler and source).
+* Directives operate in a mode where *all* whitespace is significant ‒ newline is used to end the directive, while other pieces of whitespace (spaces, tabs, or form feed) are used to separate arguments within a directive. This may be avoided by using parentheses, which switch to the normal parsing mode ‒ for example, `#item attr 1 +2` is interpreted as having 2 parameters, while `#item attr (1 +2)` does not treat the space as a separator.
 * Line comments (`//`) terminate at the end of the line. The newline itself is not a part of the comment.
 #### Semicolons are optional
 Each statement may be terminated by exactly one semicolon, but there is generally no need for that unless in very specific scenarios:
@@ -33,7 +33,7 @@ Each statement may be terminated by exactly one semicolon, but there is generall
   This group is treated as a single statement, declaring all functions at once and thus allowing one to refer to functions below it. Placing `;` between the functions separates them from each other, making the later-defined functions no longer callable from earlier-defined ones.
 
 ## Reading syntax in this documentation
-Syntax is expressed as a pieces of grammar utilizing the [ANTLR](https://www.antlr.org/) language. These illustrations can be used to understand the general structure of the syntax, however, they are merely a simplified form of the real syntax and do not accurately reflect the behaviour of the parser.
+Syntax is expressed as pieces of grammar utilizing the [ANTLR](https://www.antlr.org/) language. These illustrations can be used to understand the general structure of the syntax, however, they are merely a simplified form of the real syntax and do not accurately reflect the behaviour of the parser.
 
 Here is an example grammar to show the syntax conventions:
 ```antlr
