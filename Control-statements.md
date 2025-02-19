@@ -1,7 +1,7 @@
-Control statements alter the flow of code and affect the execution of other statements.
+Control statements alter the flow of code and affect the execution of other statements. They are usually found together with normal statements in blocks, but they are also accepted in certain other contexts, such as in collection expressions, or after `inline`.
 
 ## `do`
-The `do` statement takes a single block and executes it. The `do` keyword is also found as a part of other statements where it separates a block from the rest of the statement, in collection expressions to enable `yield`, and in the `inline do` expression.
+The `do` statement takes a single block and executes it. The `do` keyword is also found as a part of other statements where it separates a block from the rest of the statement.
 
 ### Syntax
 ```antlr
