@@ -80,7 +80,7 @@ switch_statement:
   'end';
 ```
 
-Each `case` branch may also have a corresponding `when` clause, containing an additional condition for successful match. The condition may use variables declared in the pattern. The statement may end with an `else` branch, which is entered if no other `case` was successful.
+Each `case` branch may also have a corresponding `when` clause, containing an additional condition for successful match. The condition may use variables declared in the pattern. The statement may end with an `else` branch, which is entered if no other `case` was successful. The `else` branch must be present if other branches do not handle all cases of the input.
 
 Within a `case` or `else` branch, the `continue` statement together with an expression may be used to match a different value against the same patterns, re-entering the statement. Other occurrences of `continue` or `break` are an error.
 
@@ -101,7 +101,7 @@ try_statement:
   'end';
 ```
 
-The `case` and `else` branches have the same interpretation as in `switch`, but match the exception raised by the main body of the statement. The `finally` branch is executed in all situations upon leaving the statement, regardless of an exception being thrown.
+The `case` and `else` branches have the same interpretation as in `switch`, but match the exception raised by the main body of the statement. The `finally` branch is executed in all situations upon leaving the statement, regardless of an exception being thrown. Unhandled exceptions are thrown outside of the statement.
 
 At least one of the `case`, `else`, or `finally` branches must be present.
 
