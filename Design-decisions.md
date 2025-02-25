@@ -28,6 +28,13 @@ _Decision_: Arbitrary expressions shall be usable as statements only when enclos
 
 _Rationale_: In dynamically-typed languages like Lua, sole expressions are generally an error when used in a statement position, as they may have no side effects to be observed, and thus could likely be a mistake. In F#, however, the type system detects when an expression has an unobserved result, and thus prevents these mistakes. Nevertheless, there should not be an overlap in the syntax of expressions and statements anyway, as it may lead to unexpected look-aheads (e.g. a `function` declaration could also be used as an expression), thus, in situations when F#-style operators are used, they should be wrapped in parentheses. A simple name must be usable as a statement to allow custom operations in computations. Arbitrary statements in unexpected places are generally not much usable and result in overly complicated code, plus statements like `return`, `break`, and `continue` would require deconstructing the whole expressions.
 
+## Ignoring expression results
+_Problem_: How should an expression with an unobserved result be handled?
+
+_Decision_: In contexts where this applies, an unobserved expression is treated as an error. To suppress the error and explicitly ignore the result, the expression must be followed by `!`.
+
+_Rationale_: Currently, this situation may happen only in a member statement, i.e. a statement formed from a simple name or `(…)`-enclosed expression, optionally followed by member access, function calls, or indexing, where the expression has an observable value (non-unit). There is no need to syntactically restrict which expressions may appear as a sole statement (unlike in Lua, see above), and so, to further simplify the syntax, all of them can be treated as a single case. Nevertheless, guarding against unobserved results is still important, especially in the context of F# (where statements like `printf("%s = %d"; "A")` can cause hard-to-detect bugs), and so the warning that F# normally gives is promoted to an error. This is balanced by an extremely easy and intuitive way of indicating that discarding the result is intended.
+
 ## Currying or tuples for calls
 _Problem_: Should function calls correspond to the currying (`f 1 2 3`) or tuple (`f(1, 2, 3)`) form? In F#, the curried form is more commonly used for functions to improve composition, while the tuple form is used for methods.
 
