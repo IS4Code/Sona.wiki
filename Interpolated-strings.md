@@ -38,7 +38,7 @@ The last component, after `:`, is the format specification. It takes one of the 
   * `g` or `/` require the value to have the trait `date`.
   * `H`, `t`, or `:` require the value to have the trait `time`.
   * `z` or `K` require the value to have the traits `date` and `time`.
-  * The instant and span traits must not mix as the only way for a type to be valid, for example a type that only has traits `date` and `timespan` is not accepted.
+  * The instant and span traits must not mix as the only way for a type to be valid, for example a type is never required to have both the `date` and `timespan` trait.
   * In case of a combination of these specifier groups, the traits are determined by a logical conjunction, for example `yh` requires `time` or `timespan` and `date` or `datespan`, which is further restricted by the previous rule to `time` and `date` or `timespan` and `datespan`.
 
   Likewise, there are restrictions on the syntax itself:
