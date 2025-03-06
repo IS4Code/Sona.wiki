@@ -47,7 +47,7 @@ The last component, after `:`, is the format specification. It takes one of the 
   * A specifier may not consist of more characters than what is necessary for its effect. This also depends on the type, for example `ddddd` is valid for `timespan` types, but not for `date`. Note that `%` may be used to treat the following character as a singular specifier, so both `%ddddd` and `dddd%d` are valid formats for `date` types (but not `timespan` due to repetition).
   * Only one of the `h` and `H` specifiers may be used.
   * Only one of the `f` and `F` specifiers may be used.
-  * The format must have distinct sections for date (`y`, `M`, `d`, `/`), time (`h`, `H`, `m`, `s`, `f`, `F`, `:`), time zone (`z`, `K`), and era (`g`). A particular section type may not occur multiple times, therefore all specifiers pertaining to the same section must appear together.
+  * The format must have distinct sections for date (`y`, `M`, `d`, `/`), time (`h`, `H`, `m`, `s`, `f`, `F`, `t`, `:`), time zone (`z`, `K`), and era (`g`). A particular section type may not occur multiple times, therefore all specifiers pertaining to the same section must appear together.
   * The `:` specifier is allowed only between other time specifiers.
   * The `/` specifier is allowed only between other date specifiers.
   * The `%` character must not appear at the end of the format.
