@@ -73,14 +73,14 @@ The `switch` statement matches the result of an expression against a set of patt
 ```antlr
 switch_statement:
   'switch' expression
-  ('case' pattern ('when' expression)? 'do'
+  ('case' pattern? ('when' expression)? 'do'
     statements)+
   ('else'
     statements)?
   'end';
 ```
 
-Each `case` branch may also have a corresponding `when` clause, containing an additional condition for successful match. The condition may use variables declared in the pattern. The statement may end with an `else` branch, which is entered if no other `case` was successful. The `else` branch must be present if other branches do not handle all cases of the input.
+Each `case` branch may also have a corresponding `when` clause, containing an additional condition for successful match. The condition may use variables declared in the pattern. The pattern may be missing, in which case the `when` clause is mandatory. The statement may end with an `else` branch, which is entered if no other `case` was successful. The `else` branch must be present if other branches do not handle all cases of the input.
 
 Within a `case` or `else` branch, the `continue` statement together with an expression may be used to match a different value against the same patterns, re-entering the statement. Other occurrences of `continue` or `break` are an error.
 
