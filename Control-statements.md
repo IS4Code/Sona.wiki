@@ -40,7 +40,7 @@ while_statement:
 A special version of the statement, `while true do` (or any version with `true` wrapped in parentheses), can be used to loop forever, unless the loop is interrupted or an exception is thrown. This version may be regarded as terminating.
 
 ## `repeat…until`
-The `repeat…until` statement is similar to `while`, but evaluates the condition after the body is executed, and only exits the loop if the condition is `false`. It is possible to use variables created within the body in the condition.
+The `repeat…until` statement is similar to `while`, but evaluates the condition after the body is executed, and only exits the loop if the condition is `true`. It is possible to use variables created within the body in the condition.
 
 ### Syntax
 ```antlr
