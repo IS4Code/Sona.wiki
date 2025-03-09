@@ -31,9 +31,10 @@ Each statement may be terminated by exactly one semicolon, but there is generall
   end
   ```
   This group is treated as a single statement, declaring all functions at once and thus allowing one to refer to functions below it. Placing `;` between the functions separates them from each other, making the later-defined functions no longer callable from earlier-defined ones.
+* Some other locations also allow an optional semicolon, despite not separating two statements. For example, in `function() as int; return 0 end` or `(as class; 1, 2, 3)`, it is used to contents of the tuple or function from its type.
 
 ## Reading syntax in this documentation
-Syntax is expressed as pieces of grammar utilizing the [ANTLR](https://www.antlr.org/) language. These illustrations can be used to understand the general structure of the syntax, however, they are merely a simplified form of the real syntax and do not accurately reflect the behaviour of the parser.
+Syntax is expressed as pieces of grammar utilizing the [ANTLR](https://www.antlr.org/) language. These illustrations can be used to understand the general structure of the syntax, however, they are merely a simplified form of the real syntax and do not accurately reflect the behaviour of the parser (see below for the list of differences).
 
 Here is an example grammar to show the syntax conventions:
 ```antlr
@@ -55,7 +56,7 @@ There are several key differences from real ANTLR:
 * There is no distinction between parser rules (matching tokens) and lexer rules (matching characters).
 * Comments, whitespace, and other pieces of lexer-specific syntax are generally ignored, unless specified in text.
 * There is no notion of a parse tree; the grammar only serves to illustrate valid structures, but not how the parser interprets them. This means the following:
-  * The order of rules and alternatives is not important. Usually, the most "specific" rule or alternative applies.
-  * There is no prescribed order in which recursion is applied. Operator priority is usually specified in text.
-  * Non-greedy matches (`??`, `*?`, `+?`) are not explicitly indicated. The most sensible matching mode is usually used.
+  * The order of rules and alternatives is not important. In case of ambiguity, the most "specific" rule or alternative applies.
+  * There is no prescribed order in which recursion is applied. If necessary, operator priority is specified in text.
+  * Non-greedy matches (`??`, `*?`, `+?`) are not indicated. The most sensible matching mode is usually used.
 * Error and other auxiliary rules are not included.
