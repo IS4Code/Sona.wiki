@@ -138,7 +138,7 @@ end)</pre></td>
 <tr>
 <th>Anonymous records</th>
 <td>as tables: <code>{x = a, y = b, z = c}</code></td>
-<td><code>class｜struct {x = a, y = b, z = c}</code></td>
+<td><code>{ as new｜class｜struct x = a, y = b, z = c}</code></td>
 <td><code>［struct］{| x = a; y = b; z = c |}</code></td>
 </tr>
 <tr>
