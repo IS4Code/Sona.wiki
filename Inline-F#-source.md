@@ -1,6 +1,6 @@
 With the use of the `#inline` and `#endinline` directives, it is possible to write F# code directly in the source. This option is available only in privileged code, as direct F# may bypass safety restrictions on the generated CIL.
 
-The directive is usable only in a context where a statement is expected; it cannot be used be used in arbitrary expressions (but may be used in `inline do`).
+The directive is usable only in place of a single statement, expression, type, or pattern; it can only be used in isolation.
 
 ### Syntax
 ```antlr
