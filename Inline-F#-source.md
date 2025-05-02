@@ -1,6 +1,6 @@
 With the use of the `#inline` and `#endinline` directives, it is possible to write F# code directly in the source. This option is available only in privileged code, as direct F# may bypass safety restrictions on the generated CIL.
 
-The directive is usable only in place of a single statement, expression, type, or pattern; it can only be used in isolation.
+The directive is usable only in place of a single statement, expression, type, or pattern. It must not be surrounded by any operators, otherwise it must be in parentheses.
 
 ### Syntax
 ```antlr
@@ -15,7 +15,7 @@ The `#inline` token is followed by a string indicating the language of the inlin
 * a string,
 * a string interpolation.
 
-In other words, the `#endline` directive is recognized per standard F# syntax rules. It may optionally be followed by either `return` or `throw`, indicating the syntactic category of the statement ‒ `return` if the code is supposed to be returning a value (from its last expression), or `throw` if the code should be regarded as never-returning.
+In other words, the `#endline` directive is recognized per standard F# syntax rules. When used as a statement, it may optionally be followed by either `return` or `throw`, indicating the syntactic category of the statement ‒ `return` if the code is supposed to be returning a value (from its last expression), or `throw` if the code should be regarded as never-returning.
 
 F# code within the inline source section must be properly formatted per F#'s indentation rules. To aid this, there are several transformations performed on the code when it becomes a part of the output:
 * The code that immediately follows the `#inline` directive is placed on a single line, with the first token properly indented to a position where normal code would otherwise be generated. Any whitespace that precedes the token is ignored.
@@ -23,7 +23,7 @@ F# code within the inline source section must be properly formatted per F#'s ind
 * Comments (both `//…` and `(*…*)`) are treated as whitespace, but are copied directly to the output (unless they form indentation). Newlines in block comments are treated as line separators, per F#'s rules. Newlines in strings are not considered line separators.
 * Directives are never indented.
 
-It should be noted that the F# code should correspond to a self-contained set of statements. Code that syntactically affects other parts of the source or depends on them is not supported.
+It should be noted that the F# code should correspond to a self-contained code element. Code that syntactically affects other parts of the source or depends on them is not supported.
 
 <details>
   <summary>Invalid code example</summary>
