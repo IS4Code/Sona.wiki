@@ -8,10 +8,13 @@ let a as int = 30
 // The type is inferred from the value
 let b = 30
 ```
-There is no difference at runtime between these two variables ‒ in the latter case, the compiler can infer that the type is also `int` from the value assigned to the variable.
+There is no difference at runtime between these two variables ‒ in the latter case, the compiler can infer that the type is also `int` from the value assigned to the variable. Thanks to the [Hindley–Milner type system](https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system) powering F#'s type inference, explicit type annotations are necessary only in edge cases when the types are too complex to be inferred, or for public APIs where the types cannot be inferred from usage or should be more specific than what is inferred.
+
+When a part of a compound type is supposed to be inferred, it is usually done so by omitting it completely, including its surrounding syntax. For example, an arbitrary type `T` can be inferred in `T[]` (an array of `T`) just by writing `[]` alone, from `list<T>` by `list<>`, or from `function(T)` (a function taking a single parameter of type `T`) simply by writing `function`.
 
 * [Named types](#named-types)
 * [`unit`](#unit)
+* [Functions](#functions)
 * [Tuples](#tuples)
 * [Anonymous records](#anonymous-records)
 
@@ -61,6 +64,25 @@ The `unit` type is a special type with only one value ‒ `unit`. This type is u
 
 An unrelated use of the `unit` keyword is also to define and refer to units of measurement.
 
+## Functions
+Function types describe functions, declared using the `function` keyword:
+```antlr
+function_type:
+  'function' ('(' parameters_tuple_types (';' parameters_tuple_types)* ')')? ('as' type)?;
+
+parameters_tuple_types:
+  type? (',' type)*;
+```
+All parts of the syntax except the initial keyword are optional, and are inferred from usage if omitted. Aside from that, the usage matches the syntax when declaring functions:
+```fs
+function f(arg as int) as float
+  ...
+end
+
+let fcopy as function(int) as float = f
+```
+Like in function expressions and declarations, an empty parameters tuple indicates `unit`, not an inferred type. This means that `function()` is the same as `function(unit)` and `function(;)` is the same as `function() as function()`, not `function as function`.
+
 ## Tuples
 
 Tuples aggregate several values (of possibly distinct types) together, in a particular order:
@@ -70,8 +92,11 @@ let t as (int, char, bool) = (20, 'x', true)
 Tuples are constructed by grouping two or more values in parentheses, separated by commas. The built-in tuple type is likewise identified in the same way.
 
 ```antlr
-tuple:
-  '(' ('as' ('class' | 'struct' | 'new') ';'?)? element (',' element)+ ')';
+tuple_expression:
+  '(' ('as' ('class' | 'struct' | 'new') ';'?)? expression (',' expression)+ ')';
+
+tuple_type:
+  '(' ('as' ('class' | 'struct') ';'?)? type? (',' type?)+ ')';
 ```
 
 By default, the tuple syntax identifies a value type (`struct`), implemented by `System.ValueTuple`. This is however possible to change by using a specialized syntax, or `#pragma tuple`:
@@ -88,6 +113,8 @@ A value tuple cannot be assigned to a reference tuple, because such an assignmen
 
 In expressions, `as new` can be used to differentiate a tuple from other pieces of similar-looking syntax, such as function arguments. The spread syntax (`..`) can also be used to place the contents of one tuple into another.
 
+In a type, individual tuple elements can be inferred simply by omitting them, thus `(,)` identifies a pair of arbitrarily-typed values.
+
 ## Anonymous records
 
 Records are similar to tuples, however they are not positional, instead members are identified by name. Anonymous records do not need to be declared and are determined solely by their members.
@@ -103,7 +130,7 @@ end
 Anonymous records are constructed by using curly brackets to group members. In expressions, the initial `as` is necessary to distinguish them from normal records.
 ```antlr
 anonymous_record_expression:
-  '{' 'as' ('class' | 'struct' | 'new') ';'? name '=' value (',' name '=' value)* '}';
+  '{' 'as' ('class' | 'struct' | 'new') ';'? name '=' expression (',' name '=' expression)* '}';
 
 anonymous_record_type:
   '{' ('as' ('class' | 'struct') ';'?)? name ('as' type)? (',' name ('as' type)?)* '}';
