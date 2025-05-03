@@ -13,6 +13,7 @@ There is no difference at runtime between these two variables ‒ in the latter 
 * [Named types](#named-types)
 * [`unit`](#unit)
 * [Tuples](#tuples)
+* [Anonymous records](#anonymous-records)
 
 ## Named types
 
@@ -64,7 +65,7 @@ An unrelated use of the `unit` keyword is also to define and refer to units of m
 
 Tuples aggregate several values (of possibly distinct types) together, in a particular order:
 ```fs
-let tuple as (int, char, bool) = (20, 'x', true)
+let t as (int, char, bool) = (20, 'x', true)
 ```
 Tuples are constructed by grouping two or more values in parentheses, separated by commas. The built-in tuple type is likewise identified in the same way.
 
@@ -76,13 +77,43 @@ tuple:
 By default, the tuple syntax identifies a value type (`struct`), implemented by `System.ValueTuple`. This is however possible to change by using a specialized syntax, or `#pragma tuple`:
 ```fs
 #pragma tuple class
-// Implemented as System.Tuple, a reference type
-var tuple as (int, int) = (1, 2)
+// Now implemented as System.Tuple, a reference type
+var t as (int, int) = (1, 2)
 // Explicit syntax, same type
-tuple = (as class; 5, 10)
+t = (as class; 5, 10)
 // Implemented as a value type, an error
-tuple = (as struct; 5, 10)
+t = (as struct; 5, 10)
 ```
-A value tuple cannot be assigned to a reference tuple, because such assignment would need to form new identity for the tuple, and could lead to surprising results from code that relies on reference equality of tuples. Assignment is however possible in the opposite direction (i.e. reference tuple to value tuple) because the target type does not distinguish identity.
+A value tuple cannot be assigned to a reference tuple, because such an assignment would need to form a new identity for the tuple, and could lead to surprising results from code that relies on reference equality of tuples. Assignment is however possible in the opposite direction (i.e. reference tuple to value tuple) because the target type does not distinguish identity.
 
 In expressions, `as new` can be used to differentiate a tuple from other pieces of similar-looking syntax, such as function arguments. The spread syntax (`..`) can also be used to place the contents of one tuple into another.
+
+## Anonymous records
+
+Records are similar to tuples, however they are not positional, instead members are identified by name. Anonymous records do not need to be declared and are determined solely by their members.
+```fs
+let r as {M as int, N as bool} = {as new; M = 3, N = true}
+```
+Like usual, the record type can be inferred from the usage, including the types of its members:
+```fs
+function f(r as {M})
+  return r.M
+end
+```
+Anonymous records are constructed by using curly brackets to group members. In expressions, the initial `as` is necessary to distinguish them from normal records.
+```antlr
+anonymous_record_expression:
+  '{' 'as' ('class' | 'struct' | 'new') ';'? name '=' value (',' name '=' value)* '}';
+
+anonymous_record_type:
+  '{' ('as' ('class' | 'struct') ';'?)? name ('as' type)? (',' name ('as' type)?)* '}';
+```
+By default, records are reference types, however this can be changed via `#pragma record` or by using the specialized syntax:
+```fs
+// Implemented as a reference type
+var r = {as new; M = 1}
+#pragma record struct
+// Now as a value type, an error
+r =  {as new; M = 2}
+```
+Like with tuples, value type-based anonymous record cannot be assigned to a reference type-based anonymous record, for the same reasons.
