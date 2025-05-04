@@ -23,38 +23,77 @@ When a part of a compound type is supposed to be inferred, it is usually done so
 There are several types that are identified using a keyword and correspond to a .NET runtime type:
 
 <table>
-<tr><th>Keyword</th><th>.NET type</th></tr>
+<tr><th>.NET type</th><th>Keyword</th></tr>
 <tr>
-<th><code>bool</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.boolean"><code>System.Boolean</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.boolean"><code>System.Boolean</code></a></th><td><code>bool</code></td>
 </tr>
 <tr>
-<th><code>int</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int32"><code>System.Int32</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.sbyte"><code>System.SByte</code></a></th><td><code>int8</code> or <code>sbyte</code></td>
 </tr>
 <tr>
-<th><code>uint</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint32"><code>System.UInt32</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int16"><code>System.Int16</code></a></th><td><code>int16</code></td>
 </tr>
 <tr>
-<th><code>float</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.double"><code>System.Double</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int32"><code>System.Int32</code></a></th><td><code>int32</code> or <code>int</code></td>
 </tr>
 <tr>
-<th><code>char</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.char"><code>System.Char</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int64"><code>System.Int64</code></a></th><td><code>int64</code></td>
 </tr>
 <tr>
-<th><code>string</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.string"><code>System.String</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int128"><code>System.Int128</code></a></th><td><code>int128</code></td>
 </tr>
 <tr>
-<th><code>object</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.object"><code>System.Object</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.intptr"><code>System.IntPtr</code></a></th><td><code>nativeint</code></td>
 </tr>
 <tr>
-<th><code>void</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.void"><code>System.Void</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.byte"><code>System.Byte</code></a></th><td><code>uint8</code> or <code>byte</code></td>
 </tr>
 <tr>
-<th><code>exception</code></th><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.exception"><code>System.Exception</code></a></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint16"><code>System.UInt16</code></a></th><td><code>uint16</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint32"><code>System.UInt32</code></a></th><td><code>uint32</code> or <code>uint</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint64"><code>System.UInt64</code></a></th><td><code>uint64</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uintptr"><code>System.UIntPtr</code></a></th><td><code>unativeint</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.numerics.biginteger"><code>System.Numerics.BigInteger</code></a></th><td><code>bigint</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.half"><code>System.Half</code></a></th><td><code>float16</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.single"><code>System.Single</code></a></th><td><code>float32</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.double"><code>System.Double</code></a></th><td><code>float64</code> or <code>float</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.decimal"><code>System.Decimal</code></a></th><td><code>decimal</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.char"><code>System.Char</code></a></th><td><code>char</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.string"><code>System.String</code></a></th><td><code>string</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.object"><code>System.Object</code></a></th><td><code>object</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.void"><code>System.Void</code></a></th><td><code>void</code></td>
+</tr>
+<tr>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.exception"><code>System.Exception</code></a></th><td><code>exception</code></td>
 </tr>
 </table>
 
 In expressions, these types must be followed by either a single expression (optionally in parentheses) or function call arguments. When followed by a single value, some of these types have different semantics than just calling the type's constructor:
-* `bool`, `int`, `uint`, `float`, `char`, and `string` attempt a *conversion* of the value to the target type. This conversion may result in an exception on failure, which can be amended by using `?` ‒ for example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded.
+* Numeric types, `bool`, `char`, and `string` attempt a *conversion* of the value to the target type. This conversion may result in an exception on failure, which can be amended by using `?` ‒ for example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded.
 * `object` boxes the value (casts it to `object`), equivalent to calling `box`.
 * `void` evaluates the expression but results in `unit`, equivalent to calling `ignore`.
 
