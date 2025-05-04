@@ -17,6 +17,7 @@ When a part of a compound type is supposed to be inferred, it is usually done so
 * [Functions](#functions)
 * [Tuples](#tuples)
 * [Anonymous records](#anonymous-records)
+* [Option](#option)
 
 ## Named types
 
@@ -25,70 +26,70 @@ There are several types that are identified using a keyword and correspond to a 
 <table>
 <tr><th>.NET type</th><th>Keyword</th></tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.boolean"><code>System.Boolean</code></a></th><td><code>bool</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.boolean"><code>Boolean</code></a></th><td><code>bool</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.sbyte"><code>System.SByte</code></a></th><td><code>int8</code> or <code>sbyte</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.sbyte"><code>SByte</code></a></th><td><code>int8</code> or <code>sbyte</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int16"><code>System.Int16</code></a></th><td><code>int16</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int16"><code>Int16</code></a></th><td><code>int16</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int32"><code>System.Int32</code></a></th><td><code>int32</code> or <code>int</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int32"><code>Int32</code></a></th><td><code>int32</code> or <code>int</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int64"><code>System.Int64</code></a></th><td><code>int64</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int64"><code>Int64</code></a></th><td><code>int64</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int128"><code>System.Int128</code></a></th><td><code>int128</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int128"><code>Int128</code></a></th><td><code>int128</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.intptr"><code>System.IntPtr</code></a></th><td><code>nativeint</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.intptr"><code>IntPtr</code></a></th><td><code>nativeint</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.byte"><code>System.Byte</code></a></th><td><code>uint8</code> or <code>byte</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.byte"><code>Byte</code></a></th><td><code>uint8</code> or <code>byte</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint16"><code>System.UInt16</code></a></th><td><code>uint16</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint16"><code>UInt16</code></a></th><td><code>uint16</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint32"><code>System.UInt32</code></a></th><td><code>uint32</code> or <code>uint</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint32"><code>UInt32</code></a></th><td><code>uint32</code> or <code>uint</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint64"><code>System.UInt64</code></a></th><td><code>uint64</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint64"><code>UInt64</code></a></th><td><code>uint64</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uintptr"><code>System.UIntPtr</code></a></th><td><code>unativeint</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uintptr"><code>UIntPtr</code></a></th><td><code>unativeint</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.numerics.biginteger"><code>System.Numerics.BigInteger</code></a></th><td><code>bigint</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.numerics.biginteger"><code>BigInteger</code></a></th><td><code>bigint</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.half"><code>System.Half</code></a></th><td><code>float16</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.half"><code>Half</code></a></th><td><code>float16</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.single"><code>System.Single</code></a></th><td><code>float32</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.single"><code>Single</code></a></th><td><code>float32</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.double"><code>System.Double</code></a></th><td><code>float64</code> or <code>float</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.double"><code>Double</code></a></th><td><code>float64</code> or <code>float</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.decimal"><code>System.Decimal</code></a></th><td><code>decimal</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.decimal"><code>Decimal</code></a></th><td><code>decimal</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.char"><code>System.Char</code></a></th><td><code>char</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.char"><code>Char</code></a></th><td><code>char</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.string"><code>System.String</code></a></th><td><code>string</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.string"><code>String</code></a></th><td><code>string</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.object"><code>System.Object</code></a></th><td><code>object</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.object"><code>Object</code></a></th><td><code>object</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.void"><code>System.Void</code></a></th><td><code>void</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.void"><code>Void</code></a></th><td><code>void</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.exception"><code>System.Exception</code></a></th><td><code>exception</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.exception"><code>Exception</code></a></th><td><code>exception</code></td>
 </tr>
 </table>
 
@@ -183,3 +184,29 @@ var r = {as new; M = 1}
 r =  {as new; M = 2}
 ```
 Like with tuples, value type-based anonymous record cannot be assigned to a reference type-based anonymous record, for the same reasons.
+
+## Option
+
+An option type expresses optional presence of a value. It is created using two constructors: <code>some <i>value</i></code> (when a value is present) and `none` (when a value is absent).
+```cs
+// Option initialized to some value
+var o as int? = some 10
+// Reset to no value
+o = none
+```
+The option type is indicated by the `?` suffix.
+```antlr
+option_type:
+  type? '?'.
+```
+The suffix can also be placed alone, indicating an optional value with its concrete type inferred from context.
+
+By default, options are implemented using the [`voption`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-core-voption-1.html) type in F#, a value type. This can be changed via `#pragma option`:
+```fs
+// Implemented as a value type
+var o = some 20
+#pragma option class
+// Now as a reference type, an error
+o = some 30
+```
+The reference and value-typed option types are not mutually compatible.
