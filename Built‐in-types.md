@@ -12,12 +12,16 @@ There is no difference at runtime between these two variables ‒ in the latter 
 
 When a part of a compound type is supposed to be inferred, it is usually done so by omitting it completely, including its surrounding syntax. For example, an arbitrary type `T` can be inferred in `T[]` (an array of `T`) just by writing `[]` alone, from `list<T>` by `list<>`, or from `function(T)` (a function taking a single parameter of type `T`) simply by writing `function`.
 
+There are several categories of built-in types:
+
 * [Named types](#named-types)
 * [`unit`](#unit)
 * [Functions](#functions)
 * [Tuples](#tuples)
 * [Anonymous records](#anonymous-records)
-* [Option](#option)
+* [Options](#options)
+
+Some of these types are configurable via [pragmas](pragmas).
 
 ## Named types
 
@@ -185,7 +189,7 @@ r =  {as new; M = 2}
 ```
 Like with tuples, value type-based anonymous record cannot be assigned to a reference type-based anonymous record, for the same reasons.
 
-## Option
+## Options
 
 An option type expresses optional presence of a value. It is created using two constructors: <code>some <i>value</i></code> (when a value is present) and `none` (when a value is absent).
 ```cs
