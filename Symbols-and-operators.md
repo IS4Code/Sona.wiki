@@ -5,54 +5,86 @@ This table lists all the operators in the language, from the lowest priority to 
 <tr>
 <th>Category</th>
 <th colspan="4">Operators</th>
+<th>Associativity</th>
 </tr>
 <tr>
-<th rowspan="3">Logical</th>
-<td><code>and</code></td>
-<td><code>or</code></td>
-<td><code>not</code></td>
-<td><code>if</code>…<code>elseif</code>…<code>else</code></td>
+<th>Logical</th>
+<th><code>and</code></th>
+<th><code>or</code></th>
+<th><code>not</code></th>
+<th><code>if</code>…<code>elseif</code>…<code>else</code></th>
+<td>Mutually nonassociative*</td>
 </tr>
 <tr>
-<td colspan="4"><code>||</code></td>
+<th rowspan="2">Boolean</th>
+<th colspan="4"><code>||</code></th>
+<td rowspan="2">Left</th>
 </tr>
 <tr>
-<td colspan="4"><code>&&</code></td>
+<th colspan="4"><code>&&</code></th>
 </tr>
 <tr>
 <th>Relational</th>
-<td colspan="4"><code>==</code>, <code>!=</code>, <code>~=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td>
+<th colspan="4"><code>==</code>, <code>!=</code>, <code>~=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></th>
+<td>Nonassociative**</td>
+</tr>
+<tr>
+<th>Coalesce</th>
+<th colspan="4"><code>??</code></th>
+<td>Right</td>
 </tr>
 <tr>
 <th>Range/concatenation</th>
-<td colspan="4"><code>..</code></td>
+<th colspan="4"><code>..</code></th>
+<td>Left</td>
 </tr>
 <tr>
 <th rowspan="4">Bitwise/functional</th>
-<td colspan="4"><code>|</code></td>
+<th colspan="4"><code>|</code></th>
+<td rowspan="4">Left</td>
 </tr>
 <tr>
-<td colspan="4"><code>^</code></td>
+<th colspan="4"><code>^</code></th>
 </tr>
 <tr>
-<td colspan="4"><code>&</code></td>
+<th colspan="4"><code>&</code></th>
 </tr>
 <tr>
-<td colspan="4"><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td>
+<th colspan="4"><code>&lt;&lt;</code>, <code>&gt;&gt;</code></th>
 </tr>
 <tr>
 <th rowspan="2">Arithmetic</th>
-<td colspan="4"><code>+</code>, <code>-</code></td>
+<th colspan="4"><code>+</code>, <code>-</code></th>
+<td rowspan="2">Left</td>
 </tr>
 <tr>
-<td colspan="4"><code>*</code>, <code>/</code>, <code>%</code></td>
+<th colspan="4"><code>*</code>, <code>/</code>, <code>%</code></th>
+</tr>
+<tr>
+<th>Postfix</th>
+<th colspan="4"><code>as</code>, <code>with</code></th>
+<td>Left</td>
+</tr>
+<tr>
+<th>Conversion</th>
+<th colspan="4"><code>some</code>, <code>widen</code>, <code>narrow</code>, <code>enum</code>, <a href="built‐in-types#named-types">type conversions</a></th>
+<td rowspan="2"><i>Not applicable</i>***</td>
 </tr>
 <tr>
 <th>Unary</th>
-<td colspan="4"><code>+</code>, <code>-</code>, <code>~</code>, <code>!</code>, <code>#</code></td>
+<th colspan="4"><code>+</code>, <code>-</code>, <code>~</code>, <code>!</code>, <code>#</code></th>
 </tr>
 <tr>
-<th>Access</th>
-<td colspan="4"><code>.</code>, <code>:</code>, <code>(</code>…<code>)</code>, <code>[</code>…<code>]</code></td>
+<th rowspan="2">Member access</th>
+<th colspan="4"><code>?</code></th>
+<td>Right****</td>
+</tr>
+<tr>
+<th colspan="4"><code>.</code>, <code>:</code>, <code>(</code>…<code>)</code>, <code>[</code>…<code>]</code></th>
+<td>Left</td>
 </tr>
 </table>
+* Logical operators cannot be mixed in situations where the precedence could affect the result, e.g. <code>a and b or c</code> is not allowed. For this reason <code>not a and b</code> is prohibited but <code>a and not b</code> is not. Individual logical operators themselves are left-associative.<br>
+** Multiple relational operators in a row (such as <code>a &gt; b &gt; c</code>) are prohibited.<br>
+*** Unary operators do not have well-defined associativity.<br>
+**** The conditional member access operator (<code>?</code>) must be followed by a normal member access operator and causes it and all other following member access to be conditionally evaluated.
