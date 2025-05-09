@@ -95,13 +95,13 @@ There are several types that are identified using a keyword and correspond to a 
 <th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.numerics.biginteger"><code>BigInteger</code></a></th><td><code>bigint</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.half"><code>Half</code></a></th><td><code>float16</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.half"><code>Half</code></a></th><td><code>float16</code> or <code>half</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.single"><code>Single</code></a></th><td><code>float32</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.single"><code>Single</code></a></th><td><code>float32</code> or <code>single</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.double"><code>Double</code></a></th><td><code>float64</code> or <code>float</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.double"><code>Double</code></a></th><td><code>float64</code> or <code>double</code> or <code>float</code></td>
 </tr>
 <tr>
 <th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.decimal"><code>Decimal</code></a></th><td><code>decimal</code></td>
