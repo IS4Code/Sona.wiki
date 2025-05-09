@@ -69,7 +69,7 @@ This table lists all the operators in the language, from the lowest priority to 
 </tr>
 <tr>
 <th>Conversion</th>
-<th colspan="4"><code>some</code>, <code>widen</code>, <code>narrow</code>, <code>enum</code>, <a href="built‐in-types#named-types">type conversions</a></th>
+<th colspan="4"><code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>implicit</code>, <code>explicit</code>, <a href="built‐in-types#named-types">type conversions</a></th>
 <td rowspan="2"><i>Not applicable</i>***</td>
 </tr>
 <tr>
