@@ -21,7 +21,33 @@ There are several categories of built-in types:
 * [Anonymous records](#anonymous-records)
 * [Options](#options)
 
-Some of these types are configurable via [pragmas](pragmas).
+Some of these types are configurable via [pragmas](pragmas), for example to switch between a `class` and `struct` implementation.
+
+There are also two special type operators, `and` and `or`, used to express nullability and conjunctions.
+### Nullable types
+
+A type `T` may be expressed as null-accepting using the syntax `T or null` or `null or T`. This restricts `T` to be a reference type (value types are made nullable by using [`Nullable<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1)) and indicates that `null` is a supported value for the type.
+
+A special type-inferred version of this syntax is also available: `null or else`. This indicates an arbitrary `null`-supporting type which is derived from the context.
+
+### Type conjunctions
+
+Two or more types may be connected using the `and` operator to indicate a type that is supposed to be derived from both of them. For example, `IConvertible and IFormattable` indicates an arbitrary type that supports both conversion and formatting, whose identity is derived from the context.
+
+A special version of this syntax with only one type is also available: `T and else`. This indicates an arbitrary type that derives from `T`, but may be restricted to a more specific type based on the context. This is useful mainly for generic functions, such as when an argument is supposed to be constrained to an interface type but its concrete type is still necessary to track, or when a function is supposed to retrieve an arbitrary type dynamically:
+```fs
+// A source of objects, implementing a common interface
+let data as Dictionary<string, IMyInterface> = ...
+
+// Returns an optional instance of the interface but subtyped to the requested type
+function get_dynamic(name as string) as (IMyInterface and else)?
+  // Attempt to narrow the instance to the requested type, or return `none`
+  return narrow? data[name]
+end
+
+// Get the concrete implementation
+let a as MyImplementation? = get_dynamic("property")
+```
 
 ## Named types
 
