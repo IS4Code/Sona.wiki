@@ -41,13 +41,15 @@ This table lists all the operators in the language, from the lowest priority to 
 <tr>
 <th rowspan="4">Bitwise/functional</th>
 <th colspan="4"><code>|</code></th>
-<td rowspan="4">Left</td>
+<td>Left</td>
 </tr>
 <tr>
 <th colspan="4"><code>^</code></th>
+<td>Right</td>
 </tr>
 <tr>
 <th colspan="4"><code>&</code></th>
+<td rowspan="2">Left</td>
 </tr>
 <tr>
 <th colspan="4"><code>&lt;&lt;</code>, <code>&gt;&gt;</code></th>
