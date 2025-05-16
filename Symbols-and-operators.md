@@ -101,7 +101,7 @@ The following table lists all existing operators, from the lowest precedence to 
 ** Multiple relational operators in a row (such as <code>a &gt; b &gt; c</code>) are prohibited.<br>
 *** Nullary and unary operators do not have well-defined associativity.<br>
 **** The conditional member access operator (<code>?</code>) must be followed by a normal member access operator and causes it and all other following member access to be conditionally evaluated.<br>
-***** When followed by parentheses, these operators mimic function calls, for example `int(x).ToString()` is parsed as `(int(x)).ToString()`.
+***** When followed by parentheses, these operators mimic function calls, for example <code>int(x).ToString()</code> is parsed as <code>(int(x)).ToString()</code>.
 
 ### Constants
 Constant values can be also thought of as nullary operators, i.e. not taking any operands. They result in identical values when used repeatedly, but their type can differ based on context.
@@ -172,3 +172,21 @@ The `..` operator constructs a sequence type ([`.. and else`](Built‐in-types#t
 * If the operands are sequences (`..`), the result is the concatenation of those sequences, lazily evaluated (as `..`).
 
 `..` is also used as a pseudo-operator in sequence/collection construction, where it works as the spread operator (adds individual elements from a sequence instead of a single element).
+
+### Bitwise/functional
+
+The operators `&`, `|`, `^`, `<<`, and `>>` are overloaded, depending on the types of their arguments:
+* For integral types, they correspond to the usual bitwise operations (AND, OR, XOT, left shift, right shift).
+* For floating-point types, `^` denotes power/exponentiation.
+* When one of the operands is a function, the result depends on the operation:
+  * `&` is used for partial function application: `f & x` produces a new function that, when called, calls `f` with `x` as the first argument.
+  * `|` is used for piping: `x | f` is equivalent to `f(x)`.
+  * `<<` and `>>` combine functions together: `(f >> g)(x)` is equivalent to `g(f(x))` and `(f << g)(x)` is equivalent to `f(g(x))`.
+
+### `as`
+
+The `as` operator does not perform any specific operation, but it asserts the type of its operand, which may be helpful in type-directing other expressions. `let v = x as T` is equivalent to `let v as T = x`.
+
+### `with`
+
+The `with` operator constructs a new record instance by copying existing record fields and updating them with new values. The right operator must always be a record constructor.
