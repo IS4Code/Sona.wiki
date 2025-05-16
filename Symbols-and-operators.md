@@ -1,5 +1,7 @@
-## Operator precedence
-This table lists all the operators in the language, from the lowest priority to the highest.
+This page provides a reference for all operators and other special pieces of syntax provided by the language.
+
+## Operators
+The following table lists all existing operators, from the lowest precedence to the highest.
 
 <table>
 <tr>
@@ -12,7 +14,7 @@ This table lists all the operators in the language, from the lowest priority to 
 <th><code>and</code></th>
 <th><code>or</code></th>
 <th><code>not</code></th>
-<th><code>if</code>…<code>elseif</code>…<code>else</code></th>
+<th><code>if … elseif … else</code></th>
 <td>Mutually nonassociative*</td>
 </tr>
 <tr>
@@ -29,7 +31,7 @@ This table lists all the operators in the language, from the lowest priority to 
 <td>Nonassociative**</td>
 </tr>
 <tr>
-<th>Coalesce</th>
+<th>Coalescing</th>
 <th colspan="4"><code>??</code></th>
 <td>Right</td>
 </tr>
@@ -68,8 +70,8 @@ This table lists all the operators in the language, from the lowest priority to 
 <td>Left</td>
 </tr>
 <tr>
-<th>Conversion</th>
-<th colspan="4"><code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>implicit</code>, <code>explicit</code>, <a href="built‐in-types#named-types">type conversions</a></th>
+<th>Conversion/construction</th>
+<th colspan="4"><code>new</code>, <code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>implicit</code>, <code>explicit</code>, <a href="built‐in-types#named-types">type conversions</a></th>
 <td rowspan="2"><i>Not applicable</i>***</td>
 </tr>
 <tr>
@@ -85,8 +87,88 @@ This table lists all the operators in the language, from the lowest priority to 
 <th colspan="4"><code>.</code>, <code>:</code>, <code>(</code>…<code>)</code>, <code>[</code>…<code>]</code></th>
 <td>Left</td>
 </tr>
+<tr>
+<th>Conversion/construction</th>
+<td colspan="4">Same as above, but followed by parentheses.*****</td>
+<td rowspan="2"><i>Not applicable</i>***</td>
+</tr>
+<tr>
+<th>Nullary</th>
+<th colspan="4"><code>true</code>, <code>false</code>, <code>null</code>, <code>unit</code>, <code>none</code>, <code>default</code></th>
+</tr>
 </table>
 * Logical operators cannot be mixed in situations where the precedence could affect the result, e.g. <code>a and b or c</code> is not allowed. For this reason <code>not a and b</code> is prohibited but <code>a and not b</code> is not. Individual logical operators themselves are left-associative.<br>
 ** Multiple relational operators in a row (such as <code>a &gt; b &gt; c</code>) are prohibited.<br>
-*** Unary operators do not have well-defined associativity.<br>
-**** The conditional member access operator (<code>?</code>) must be followed by a normal member access operator and causes it and all other following member access to be conditionally evaluated.
+*** Nullary and unary operators do not have well-defined associativity.<br>
+**** The conditional member access operator (<code>?</code>) must be followed by a normal member access operator and causes it and all other following member access to be conditionally evaluated.<br>
+***** When followed by parentheses, these operators mimic function calls, for example `int(x).ToString()` is parsed as `(int(x)).ToString()`.
+
+### Constants
+Constant values can be also thought of as nullary operators, i.e. not taking any operands. They result in identical values when used repeatedly, but their type can differ based on context.
+
+* `true` and `false` are the truth values of the [`bool`](https://learn.microsoft.com/en-us/dotnet/api/system.boolean) type.
+* `null` is a special value of any reference type that supports it, i.e. either a [nullable type](Built‐in-types#nullable-types) or a type decorated with the `AllowNullLiteral` attribute. Unlike in C#, [`Nullable<>`](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1) does not accept `null` as a value.
+* `unit` is the single value of the [`unit`](Built‐in-types#unit) type.
+* `none` is the default value of the [option type](Built‐in-types#options), `?`.
+* `default` provides the default value of its inferred type. It is allowed only for types that support `null`, option types, `Nullable<>`, `unit`, and all value types that do not contain references (primitive types, enums, etc.).
+
+Most of these constants are also usable in a type-directed manner, such as `default as Nullable<>` or `none as int?` to specify the type of the result, partially or fully.
+
+### Logical
+
+Logical operators express logical connectives, used to manipulate values of the [`bool`](https://learn.microsoft.com/en-us/dotnet/api/system.boolean) type.
+
+* `and` is the logical conjunction ‒ it is `true` if all operands are `true`.
+* `or` is the logical disjunction ‒ it is `true` if any operand is `true`.
+* `not` is the logical negation ‒ it changes `true` to `false` and `false` to `true`.
+* `if`…`elseif`…`else` is the conditional operator ‒ it evaluates to the value corresponding to the first `true` condition, or to the one after `else` (which is mandatory).
+
+`and`, `or`, and `if`…`elseif`…`else` perform short-circuit evaluation ‒ the moment the result is known, it is used without evaluating the remaining conditions.
+
+These operators have mutually incomparable precedence, so they may be used in parallel only if the precedence cannot affect the interpretation, for example:
+* `not a and b` is ambiguous and therefore not allowed, since it could be read as either `(not a) and b` or `not(a and b)`.
+* `a and b or c` is likewise disallowed, since it may be interpreted as either `(a and b) or c` or `a and (b or c)`.
+* `if … else a and b` is also prohibited, due to `(if … else a) and b` or `if … else (a and b)`.
+
+Some parallel usage of these operators is allowed:
+* `a and not b` is okay since there is no ambiguity (as long as `not` is in the last operand only).
+* `not not a` is also fine, as well as `not if …`.
+
+To work around these restrictions, parentheses or boolean operators must be used, to indicate the correct precedence.
+
+### Boolean
+
+Boolean operators `&&` and `||` have the exact same semantics as the logical operators `and` and `or`, but with deterministic precedence ‒ `&&` has higher priority than `||`, meaning an expression like `a || b && c` is well-defined to be equivalent to `a || (b && c)`. This is the usual behaviour in other languages, based on the interpretation of `||` as addition and `&&` as multiplication.
+
+### Relational
+
+Relational operators express relations between values, resulting in a `bool` value whether the relation holds.
+
+* `==` compares the two operands for equality.
+* `!=` or `~=` compares the two operands for inequality.
+* `<` and `>` check whether one operand is less/greater than the other.
+* `<=` and `>=` check whether one operand is less/greater than or equal to the other.
+
+These operators cannot be used in a sequence, for example `a == b == c` is prohibited. This syntax is reserved due to the potential to be interpreted as "`a == b and b == c`", as is used in mathematics and some other languages.
+
+### Coalescing
+
+The coalescing operator `??` evaluates the left operand as an option-like type and extracts its value. If the value is not present, it instead evaluates the right operand and uses its value as the result. The type of the result is the same as the type of the right operand.
+
+Supported option-like types are:
+* Any reference type, checking for `null`.
+* [`Nullable<>`](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1).
+* [`ValueOption<>`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-core-voption-1.html) (the default implementation of `?`).
+* [`Option<>`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-core-option-1.html).
+* [`Result<,>`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-core-fsharpresult-2.html).
+
+The right operand may also be an option-like type, in which case the result is promoted to that type.
+
+### Range/concatenation
+
+The `..` operator constructs a sequence type ([`.. and else`](Built‐in-types#type-conjunctions)) from its operands. The operation depends on the types of the operands:
+* If the operands are of a numeric type, the result is a range from the left operand to the right (by 1), inclusive.
+* If the operands are both [`string`](https://learn.microsoft.com/en-us/dotnet/api/system.string) or [`list`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-list-1.html), the result is the concatenation of them, as a new object of the same type.
+* If the operands are sequences (`..`), the result is the concatenation of those sequences, lazily evaluated (as `..`).
+
+`..` is also used as a pseudo-operator in sequence/collection construction, where it works as the spread operator (adds individual elements from a sequence instead of a single element).
