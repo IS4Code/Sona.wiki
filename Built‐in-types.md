@@ -123,10 +123,7 @@ There are several types that are identified using a keyword and correspond to a 
 </tr>
 </table>
 
-In expressions, these types must be followed by either a single expression (optionally in parentheses) or function call arguments. When followed by a single value, some of these types have different semantics than just calling the type's constructor:
-* Numeric types, `bool`, `char`, and `string` attempt a *conversion* of the value to the target type. This conversion may result in an exception on failure, which can be amended by using `?` ‒ for example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded.
-* `object` boxes the value (casts it to `object`), equivalent to calling `box`.
-* `void` evaluates the expression but results in `unit`, equivalent to calling `ignore`.
+In expressions, these types must be followed by either a single expression (optionally in parentheses) or function call arguments, resulting in a [conversion](Symbols-and-operators#conversions) or [construction](Symbols-and-operators#constructions) operation, respectively.
 
 ## `unit`
 
