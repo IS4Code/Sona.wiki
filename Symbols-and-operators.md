@@ -71,7 +71,7 @@ The following table lists all existing operators, from the lowest precedence to 
 </tr>
 <tr>
 <th>Conversion/construction</th>
-<th colspan="4"><code>new</code>, <code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>implicit</code>, <code>explicit</code>, <a href="built‐in-types#named-types">type conversions</a></th>
+<th colspan="4"><code>new</code>, <code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>implicit</code>, <code>explicit</code>, <a href="Built‐in-types#named-types">type conversions</a></th>
 <td rowspan="2"><i>Not applicable</i>***</td>
 </tr>
 <tr>
@@ -171,7 +171,7 @@ The `..` operator constructs a sequence type ([`.. and else`](Built‐in-types#t
 * If the operands are both [`string`](https://learn.microsoft.com/en-us/dotnet/api/system.string) or [`list`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-list-1.html), the result is the concatenation of them, as a new object of the same type.
 * If the operands are sequences (`..`), the result is the concatenation of those sequences, lazily evaluated (as `..`).
 
-`..` is also used as a pseudo-operator in sequence/collection construction, where it works as the spread operator (adds individual elements from a sequence instead of a single element).
+`..` is also used as a pseudo-operator in constructions of tuples, sequences, and collections, as well as function calls, where it serves as the spread operator (extracts individual elements from a container instead of using it as a single element).
 
 ### Bitwise/functional
 
@@ -190,3 +190,36 @@ The `as` operator does not perform any specific operation, but it asserts the ty
 ### `with`
 
 The `with` operator constructs a new record instance by copying existing record fields and updating them with new values. The right operator must always be a record constructor.
+
+### Conversions
+
+Conversion operators transform one value into another using one of the several built-in conversions:
+* `widen` casts an object to a less derived type (base class or implemented interface). The compiler ensures this conversion is valid.
+* `narrow` casts an object to a more derived type. This conversion may fail at run-time if the object is not compatible with the type.
+* `enum` forms an enum value from its underlying type.
+* `implicit` invokes the implicit conversion operator to perform the conversion. This operator should generally not fail.
+* `explicit` invokes the explicit conversion operator. This operation may result in a user-generated exception.
+* `some` transforms a value of type `T` to type `T?`, creating an instance of an option type that holds the value.
+* `follow` extracts the raw value from a monadic type by performing the corresponding "bind" operation on it. It is a pseudo-operator, only usable in some contexts.
+
+These operators may also be decorated with a type argument inside `<…>`, to aid in type-directing the operation. For example, `some<int>(x)`, `some x as int?`, and `some(x as int)` are all equivalent.
+
+A [named type](Built‐in-types#named-types) may also be used in this context, to attempt a conversion to that type, with these two exceptions:
+* `object` boxes the value (casts it to `object`), equivalent to calling `box`.
+* `void` evaluates the expression but results in `unit`, equivalent to calling `ignore`.
+
+When the conversion may result in an exception on failure, it can be amended by using `?` ‒ for example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded. Using `?` also permits the operand to be an option-like type, performing the operation on its value if present.
+
+When the operand is in parentheses, any following member access pertains to the result of the operation, not to the operand. For example, `int(x).ToString()` obtains the string value of the result of applying `int`.
+
+### Constructions
+
+Constructions are usable in the same place as conversions and have similar syntax, but they are used to construct instances of types and as such may take arbitrary arguments like in method calls, unlike conversions which accept only a single operand.
+
+* `new` constructs a new instance of an arbitrary type from arguments passed to its constructor. The type is inferred from context, or may be specified within `<…>`, thus `let list as List<> = new(capacity: 10)` is equivalent to `let list = new(capacity: 10) as List<>` or `let list = new<List<>>(capacity: 10)`.
+
+Using a [named type](Built‐in-types#named-types) is also possible to achieve its construction, but this only happens when the constructor call is clearly indicated, i.e. via parentheses and as long as at least one of these conditions is met:
+* The parentheses are empty (e.g. `int()`).
+* There are more than one argument (`string('a', 3)`).
+* Field assignment is used (`string(value = ['x', 'y'])`).
+* The spread pseudo-operator is used.
