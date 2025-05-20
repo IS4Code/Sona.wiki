@@ -71,7 +71,7 @@ The following table lists all existing operators, from the lowest precedence to 
 </tr>
 <tr>
 <th>Conversion/construction</th>
-<th colspan="4"><code>new</code>, <code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>implicit</code>, <code>explicit</code>, <a href="Built‐in-types#named-types">type conversions</a></th>
+<th colspan="4"><code>new</code>, <code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>unit</code>, <code>implicit</code>, <code>explicit</code>, <a href="Built‐in-types#named-types">type conversions</a></th>
 <td rowspan="2"><i>Not applicable</i>***</td>
 </tr>
 <tr>
@@ -197,18 +197,22 @@ Conversion operators transform one value into another using one of the several b
 * `widen` casts an object to a less derived type (base class or implemented interface). The compiler ensures this conversion is valid.
 * `narrow` casts an object to a more derived type. This conversion may fail at run-time if the object is not compatible with the type.
 * `enum` forms an enum value from its underlying type.
+* `unit` changes the unit of measurement of the value, without affecting the numeric value itself.
 * `implicit` invokes the implicit conversion operator to perform the conversion. This operator should generally not fail.
 * `explicit` invokes the explicit conversion operator. This operation may result in a user-generated exception.
+* `new` invokes the constructor on the target type, using the value as its sole argument.
 * `some` transforms a value of type `T` to type `T?`, creating an instance of an option type that holds the value.
 * `follow` extracts the raw value from a monadic type by performing the corresponding "bind" operation on it. It is a pseudo-operator, only usable in some contexts.
 
-These operators may also be decorated with a type argument inside `<…>`, to aid in type-directing the operation. For example, `some<int>(x)`, `some x as int?`, and `some(x as int)` are all equivalent.
+These operators may also be decorated with a generic argument inside `<…>`, to aid in type-directing the operation. For example, `some<int>(x)`, `some x as int?`, and `some(x as int)` are all equivalent. The argument generally expresses the type of the result, with the exception of `some` (contains only element type the option is constructed from) and `unit` (contains only the unit, since the underlying type is the same).
 
 A [named type](Built‐in-types#named-types) may also be used in this context, to attempt a conversion to that type, with these two exceptions:
 * `object` boxes the value (casts it to `object`), equivalent to calling `box`.
 * `void` evaluates the expression but results in `unit`, equivalent to calling `ignore`.
 
-When the conversion may result in an exception on failure, it can be amended by using `?` ‒ for example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded. Using `?` also permits the operand to be an option-like type, performing the operation on its value if present.
+The conversion operator may also be optionally followed by `?`, returning an option type instead. This has the following effects:
+* If the conversion may result in an exception on failure ([`InvalidCastException`](https://learn.microsoft.com/en-us/dotnet/api/system.invalidcastexception), [`FormatException`](https://learn.microsoft.com/en-us/dotnet/api/system.formatexception), or [`OverflowException`](https://learn.microsoft.com/en-us/dotnet/api/system.overflowexception)), `none` is returned instead. For example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded.
+* The operand may be an option-like type, in which case the operation is performed on its value, if present.
 
 When the operand is in parentheses, any following member access pertains to the result of the operation, not to the operand. For example, `int(x).ToString()` obtains the string value of the result of applying `int`.
 
