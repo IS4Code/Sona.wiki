@@ -108,3 +108,34 @@ _Problem_: Which types, if any, should be identifiable by keywords?
 _Decision:_ The types for which keywords are available shall be all types that have literals, warrant specialized conversions, or can use pre-existing keywords for that purpose (`unit`, `function`, `delegate`, `exception`).
 
 _Rationale_: While F# does not have any keywords that identify types, using keywords has a few advantages: Having special-cased names of core types improves clarity of code, but also allows for flexibility ‒ `int` and `float` could have configurable bit size while maintaining the correspondence to literals (so that `0` is always `int` and `0.0` is always `float` regardless of the underlying type; likewise, `char` and `string` could have configurable encoding), but this also needs to extend to conversions: `float("0")` should convert the string to whichever type `float` corresponds to. At that point, all types that could be treated as operators make sense to be included, such as `bool`, `byte`, or `decimal`, with the range of types that are supported as literals being the natural extent of this support (this also has the advantage of allowing the syntax `byte 0` to serve as a clearer alternative to `0uy`). In addition, shorter syntax like `float "0"` could be employed, and `float? "0"` could also be given a meaning (a value of type `float?` that indicates whether the conversion succeeded). However, there are a few outliers: `object` does not have any literals (`null` is of a different type), but it is a reasonably fundamental type, and `object x` can be ascribed the meaning `box(x)`. `unit` already needs to be a keyword to define units of measure. `void` is necessary for interop, pointers (if they are supported at all), and `typeof void`, but it can also be utilized to mean `ignore` when used as a conversion, as is used in some languages. Lastly, `function`, `delegate`, and `exception` are primarily used for defining members of the corresponding kinds, but they alone could be utilized for identifying the corresponding types, as well as conversions.
+
+## Built-in text outputting statement
+_Problem_: Should there be a built-in statement for outputting text from the program, and if so, in what form?
+
+_Decision:_ `echo` shall be the standard statement to use for outputting any value from the application.
+
+_Rationale_: While this is a strictly additive feature that many languages, including F# and C#, can do without, having a built-in statement for this purpose might be beneficial for a few reasons:
+* It offers syntax shortcuts that wouldn't be possible otherwise; for example `echo a` instead of `echo(a)`.
+* It supports transforming the arguments in a non-trivial fashion: `echo a, b, c` does not have to be `printfn(a, b, c)`.
+* It improves decoupling. Code that internally uses `printfn` can switch to `Console.WriteLine` or a custom logger without impacting the bulk of the code.
+
+### Keyword
+_Problem_: What keyword should be chosen for the statement? Both F# and Lua use "print" for this operation.
+
+_Decision_: The keyword shall be strictly `echo`.
+
+_Rationale_: Realistically, `print` and `echo` are the only two choices for the keyword, since anything else (such as `output`) is too risky to turn into a keyword. Even though many languages use `print` for this purpose, it is generally a function and not a keyword, and F# already uses that name as a component in the names of several functions. For this reason, `echo` is preferable, since it tends to be a keyword in languages that use it (PHP and shell languages), and the name is also more general in nature.
+
+### Newlines
+_Problem_: Should `echo` append a newline or not?
+
+_Decision_: By default, `echo` shall be implemented through `printfn`, appending a newline at the end. However, it shall be configurable so that this behaviour can be changed.
+
+_Rationale_: Languages generally disagree on how "clever" the default outputting function should be: `print` in Lua appends a newline while `io.write` does not; `echo` in PHP does not but it does in Batch, Shell, PowerShell, etc. Given `echo` is only a single statement and not two, it should also be taken into account how easily it is to make a mistake when a newline is actually intended: `echo "X\n"` is incorrect, because it doesn't take the platform into account; `echo "X", Environment.NewLine` is better, but the output writer may actually be configured to use a different line ending sequence. To respect the writer's preference and to enforce good habits, `echo` should append a newline by default, since the opposite is trivial to achieve manually.
+
+### Formatting
+_Problem_: Should `echo` perform any formatting on its own?
+
+_Decision_: `echo` shall not do formatting by default. Regardless of which function `echo` is routed to, it attempts to treat the input as a single string.
+
+_Rationale_: Even though the target function is configurable, the API should remain consistent ‒ there should not be any difference in the interpretation of `echo a, b, c` across different implementations, why is exactly the reason such a statement could be beneficial. Even the possibility to use C-style [format](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/plaintext-formatting) specifiers has limited uses ‒ they are generally eliminated in other places (such as interpolated strings) and for this to occur implicitly here would be unusual.
