@@ -196,7 +196,7 @@ The `with` operator constructs a new record instance by copying existing record 
 Conversion operators transform one value into another using one of the several built-in conversions:
 * `widen` casts an object to a less derived type (base class or implemented interface). The compiler ensures this conversion is valid.
 * `narrow` casts an object to a more derived type. This conversion may fail at run-time if the object is not compatible with the type.
-* `enum` forms an enum value from its underlying type.
+* `enum` converts between an enum value and its underlying type. If used with a string argument, it also attempts to parse it to the enum type. This conversion does not check if the value is actually defined by the enum type ‒ use [`Enum.IsDefined`](https://learn.microsoft.com/cs-cz/dotnet/api/system.enum.isdefined) instead.
 * `unit` changes the unit of measurement of the value, without affecting the numeric value itself.
 * `implicit` invokes the implicit conversion operator to perform the conversion. This operator should generally not fail.
 * `explicit` invokes the explicit conversion operator. This operation may result in a user-generated exception.
@@ -211,7 +211,7 @@ A [named type](Built‐in-types#named-types) may also be used in this context, t
 * `void` evaluates the expression but results in `unit`, equivalent to calling `ignore`.
 
 The conversion operator may also be optionally followed by `?`, returning an option type instead. This has the following effects:
-* If the conversion may result in an exception on failure ([`InvalidCastException`](https://learn.microsoft.com/en-us/dotnet/api/system.invalidcastexception), [`FormatException`](https://learn.microsoft.com/en-us/dotnet/api/system.formatexception), or [`OverflowException`](https://learn.microsoft.com/en-us/dotnet/api/system.overflowexception)), `none` is returned instead. For example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded.
+* If the conversion may result in an exception on failure ([`ArgumentException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentexception), [`InvalidCastException`](https://learn.microsoft.com/en-us/dotnet/api/system.invalidcastexception), [`FormatException`](https://learn.microsoft.com/en-us/dotnet/api/system.formatexception), or [`OverflowException`](https://learn.microsoft.com/en-us/dotnet/api/system.overflowexception)), `none` is returned instead. For example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded.
 * The operand may be an option-like type, in which case the operation is performed on its value, if present.
 
 When the operand is in parentheses, any following member access pertains to the result of the operation, not to the operand. For example, `int(x).ToString()` obtains the string value of the result of applying `int`.
