@@ -59,7 +59,7 @@ _Rationale_: The syntax is beneficial for calling "constructor functions" like `
 ## Syntax of types
 _Problem_: What syntax to pick to express compound types? In F#, the types of expressions are usually written in a very different way from the expressions that produce them. For example, `fun (x, y) z -> ()` creates a value of type `_ * _ -> _ -> unit`.
 
-_Decision:_ To keep the syntax clearer, the types of functions, tuples, and similar shall be denoted in a way that matches the corresponding expressions, for example the type of `(0, 1)` is `(int, int)`, the type of `function(x: int): int` is `function(int): int`, and so on.
+_Decision:_ To keep the syntax clearer, the types of functions, tuples, and similar shall be denoted in a way that matches the corresponding expressions, for example the type of `(0, 1)` is `(int, int)`, the type of `function(x as int) as int` is `function(int) as int`, and so on.
 
 ## Computation expressions
 _Problem_: How should F# computation expressions be exposed, in a way that is convenient yet general enough to be usable for `async`, `task`, `query`, `option`, and other commonly used workflows?
