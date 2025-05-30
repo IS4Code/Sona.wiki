@@ -62,13 +62,13 @@ There are several types that are identified using a keyword and correspond to a 
 <th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.sbyte"><code>SByte</code></a></th><td><code>int8</code> or <code>sbyte</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int16"><code>Int16</code></a></th><td><code>int16</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int16"><code>Int16</code></a></th><td><code>int16</code> or <code>short</code></td>
 </tr>
 <tr>
 <th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int32"><code>Int32</code></a></th><td><code>int32</code> or <code>int</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int64"><code>Int64</code></a></th><td><code>int64</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int64"><code>Int64</code></a></th><td><code>int64</code> or <code>long</code></td>
 </tr>
 <tr>
 <th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.int128"><code>Int128</code></a></th><td><code>int128</code></td>
@@ -80,13 +80,13 @@ There are several types that are identified using a keyword and correspond to a 
 <th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.byte"><code>Byte</code></a></th><td><code>uint8</code> or <code>byte</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint16"><code>UInt16</code></a></th><td><code>uint16</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint16"><code>UInt16</code></a></th><td><code>uint16</code> or <code>ushort</code></td>
 </tr>
 <tr>
 <th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint32"><code>UInt32</code></a></th><td><code>uint32</code> or <code>uint</code></td>
 </tr>
 <tr>
-<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint64"><code>UInt64</code></a></th><td><code>uint64</code></td>
+<th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uint64"><code>UInt64</code></a></th><td><code>uint64</code> or <code>ulong</code></td>
 </tr>
 <tr>
 <th><a href="https://learn.microsoft.com/en-us/dotnet/api/system.uintptr"><code>UIntPtr</code></a></th><td><code>unativeint</code></td>
