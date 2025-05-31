@@ -206,7 +206,7 @@ Conversion operators transform one value into another using one of the several b
 
 These operators may also be decorated with a generic argument inside `<…>`, to aid in type-directing the operation. For example, `some<int>(x)`, `some x as int?`, and `some(x as int)` are all equivalent. The argument generally expresses the type of the result, with the exception of `some` (contains only element type the option is constructed from) and `unit` (contains only the unit, since the underlying type is the same).
 
-A [named type](Built‐in-types#named-types) may also be used in this context, to attempt a conversion to that type, with these exceptions:
+A [named type](Built‐in-types#named-types) may also be used in this context, to attempt a conversion to that type, with these special cases:
 * `object` boxes the value (casts it to `object`), equivalent to calling `box`.
 * `void` evaluates the expression but results in `unit`, equivalent to calling `ignore`.
 * A numeric type with an operand that is a numeric literal results in a literal of that type. This works for all number literals (including hexadecimal and exponential notation) as long as the type can express the literal value.
