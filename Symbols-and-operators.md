@@ -210,6 +210,7 @@ A [named type](Built‐in-types#named-types) may also be used in this context, t
 * `object` boxes the value (casts it to `object`), equivalent to calling `box`.
 * `void` evaluates the expression but results in `unit`, equivalent to calling `ignore`.
 * A numeric type with an operand that is a numeric literal results in a literal of that type. This works for all number literals (including hexadecimal and exponential notation) as long as the type can express the literal value.
+* `byte` or `sbyte` used with a character literal result in an ASCII character literal.
 
 The conversion operator may also be optionally followed by `?`, returning an option type instead. This has the following effects:
 * If the conversion may result in an exception on failure ([`ArgumentException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentexception), [`InvalidCastException`](https://learn.microsoft.com/en-us/dotnet/api/system.invalidcastexception), [`FormatException`](https://learn.microsoft.com/en-us/dotnet/api/system.formatexception), or [`OverflowException`](https://learn.microsoft.com/en-us/dotnet/api/system.overflowexception)), `none` is returned instead. For example, `int? x` attempts a conversion of `x` to `int` and results in a value of type `int?` indicating whether the conversion succeeded.
