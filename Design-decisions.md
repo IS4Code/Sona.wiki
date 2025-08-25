@@ -2,6 +2,8 @@ There are several decisions made during the shaping of the language that merit f
 
 As the language is defined in terms of F#'s capabilities, a lot of these decisions are shaped by F#'s own limitations or opinions, affecting what it can express, which concepts are distinguished, and how certain programming areas are approached.
 
+# General syntax
+
 ## Keywords or special symbols?
 _Problem_: In which locations should keywords be used, as opposed to special characters or operator-like constructs?
 
@@ -23,6 +25,8 @@ _Decision_: Verbatim strings shall interpret newline characters (`\r` and `\n`) 
 
 _Rationale_: In the traditional view, text files consist of a sequence of lines, each terminated by a newline character, which is arguably one of the reasons multi-line strings are commonly rejected, as parsers would need to split a single token between multiple lines. Modern parsers, however, do not read input files by lines, but by characters. Moreover, when there are two styles of strings already, as is common in .NET languages, it is beneficial to ascribe different meaning to both kinds of strings in a way that is consistent with their purpose. Due to the interpreted nature of the language, the compiler's environment is usually the same as the target environment, and thus normalizing the line endings improves consistency of behaviour of code coming from sources with improper normalization.
 
+# Code structure
+
 ## Statements as expressions and expressions as statements
 _Problem_: To what degree should expressions and statements be interchangeable?
 
@@ -30,12 +34,14 @@ _Decision_: Arbitrary expressions shall be usable as statements only when enclos
 
 _Rationale_: In dynamically-typed languages like Lua, sole expressions are generally an error when used in a statement position, as they may have no side effects to be observed, and thus could likely be a mistake. In F#, however, the type system detects when an expression has an unobserved result, and thus prevents these mistakes. Nevertheless, there should not be an overlap in the syntax of expressions and statements anyway, as it may lead to unexpected look-aheads (e.g. a `function` declaration could also be used as an expression), thus, in situations when F#-style operators are used, they should be wrapped in parentheses. A simple name must be usable as a statement to allow custom operations in computations. Arbitrary statements in unexpected places are generally not much usable and result in overly complicated code, plus statements like `return`, `break`, and `continue` would require deconstructing the whole expressions.
 
-## Ignoring expression results
-_Problem_: How should an expression with an unobserved result be handled?
+## Modules
+_Problem_: In what manner should F# modules be defined in the language?
 
-_Decision_: In contexts where this applies, an unobserved expression is treated as an error. To suppress the error and explicitly ignore the result, the expression must be followed by `!`.
+_Decision_: The language shall use `package` as the nomenclature for what are modules in F#.
 
-_Rationale_: Currently, this situation may happen only in a member statement, i.e. a statement formed from a simple name or `(…)`-enclosed expression, optionally followed by member access, function calls, or indexing, where the expression has an observable value (non-unit). There is no need to syntactically restrict which expressions may appear as a sole statement (unlike in Lua, see above), and so, to further simplify the syntax, all of them can be treated as a single case. Nevertheless, guarding against unobserved results is still important, especially in the context of F# (where statements like `printf("%s = %d"; "A")` can cause hard-to-detect bugs), and so the warning that F# normally gives is promoted to an error. This is balanced by an extremely easy and intuitive way of indicating that discarding the result is intended.
+_Rationale_: Languages use the term "module" to denote a grouping of related code elements, however, there are differences in concrete aspects of such a grouping. In object-oriented environments like .NET, Java, JavaScript, or C++, "modules" share certain properties: a module tightly groups arbitrary code, isolates members that are internal, only exposes members that are explicitly exported, and declares dependencies on other modules. F# modules do not match these aspects ‒ they do not maintain explicit dependencies, are not isolated from other code in the project, and allow arbitrary extensions to place other members in the module (like in namespaces). Hence, they are not beneficial nor required for writing modular code any more than namespaces, classes, or individual files are. However, unlike namespaces, they offer deterministic sequential (at the file level) initialization of values within them. This is similar to *packages* in Lua, which are also initialized in a single file and returned as a table. For this reason, and for the similarity with Java's packages (which are also more like namespaces), `package` aligns more with the meaning and the intended usage of the code element (despite also being a polysemous term, e.g. NuGet packages).
+
+# Interoperability
 
 ## Currying or tuples for calls
 _Problem_: Should function calls correspond to the currying (`f 1 2 3`) or tuple (`f(1, 2, 3)`) form? In F#, the curried form is more commonly used for functions to improve composition, while the tuple form is used for methods.
@@ -43,6 +49,15 @@ _Problem_: Should function calls correspond to the currying (`f 1 2 3`) or tuple
 _Decision_: All of function calls, declarations, expressions, and types shall use the tuple form for `,`-separated arguments, and currying for `;`-separated arguments. The `echo` command shall use the curried form for `,`-separated arguments, and does not allow `;`.
 
 _Rationale_: It is not possible to distinguish a function call from a method call in syntax only, hence the adopted argument form must be consistent for both. Since .NET methods are exposed using the tuple form, adopting it as the default is better. The curried form is already expressible this way, as `f()()()`, but, since `;` is commonly used in programming languages in locations where empty elements are allowed, using it as a syntactic sugar like `f(;;)` is desirable for calling idiomatic F# functions (and is far less surprising than `f(,,)`). The `echo` command is usually implemented using `printf` and similar functions, where tuple arguments are not used.
+
+# Expressions
+
+## Ignoring expression results
+_Problem_: How should an expression with an unobserved result be handled?
+
+_Decision_: In contexts where this applies, an unobserved expression is treated as an error. To suppress the error and explicitly ignore the result, the expression must be followed by `!`.
+
+_Rationale_: Currently, this situation may happen only in a member statement, i.e. a statement formed from a simple name or `(…)`-enclosed expression, optionally followed by member access, function calls, or indexing, where the expression has an observable value (non-unit). There is no need to syntactically restrict which expressions may appear as a sole statement (unlike in Lua, see above), and so, to further simplify the syntax, all of them can be treated as a single case. Nevertheless, guarding against unobserved results is still important, especially in the context of F# (where statements like `printf("%s = %d"; "A")` can cause hard-to-detect bugs), and so the warning that F# normally gives is promoted to an error. This is balanced by an extremely easy and intuitive way of indicating that discarding the result is intended.
 
 ## Collection construction
 _Problem_: What syntax should be reserved for the construction of lists, arrays, or arbitrary sequences?
@@ -62,6 +77,8 @@ _Rationale_: The syntax is beneficial for calling "constructor functions" like `
 _Problem_: What syntax to pick to express compound types? In F#, the types of expressions are usually written in a very different way from the expressions that produce them. For example, `fun (x, y) z -> ()` creates a value of type `_ * _ -> _ -> unit`.
 
 _Decision:_ To keep the syntax clearer, the types of functions, tuples, and similar shall be denoted in a way that matches the corresponding expressions, for example the type of `(0, 1)` is `(int, int)`, the type of `function(x as int) as int` is `function(int) as int`, and so on.
+
+# Statements
 
 ## Computation expressions
 _Problem_: How should F# computation expressions be exposed, in a way that is convenient yet general enough to be usable for `async`, `task`, `query`, `option`, and other commonly used workflows?
@@ -96,13 +113,6 @@ _Problem_: How much should computation expressions interact with sequences?
 _Decision_: A sequence-like computation can be created using `{ with …`, which is followed by collection elements as usual (including `do`). The elements are translated into `yield`/`yield!` in the same manner as in normal sequences, including `do … end` blocks which can be used for explicit yielding. `follow` is allowed on individual elements and inside blocks, but `return` is disallowed (only `yield return` can be used).
 
 _Rationale_: While this syntax is not strictly necessary due to the general nature of computation expressions allowing `inline do with …` to achieve a similar result, using the sequence syntax for a sequence-like object better communicates the intent and avoids the problems with implicit `return`, in addition to offering simplified syntax for yielding the elements. Interestingly, `{ with … do` is essentially the same as F#'s `… {`, despite being formed by 3 distinct pieces of syntax.
-
-## Modules
-_Problem_: In what manner should F# modules be defined in the language?
-
-_Decision_: The language shall use `package` as the nomenclature for what are modules in F#.
-
-_Rationale_: Languages use the term "module" to denote a grouping of related code elements, however, there are differences in concrete aspects of such a grouping. In object-oriented environments like .NET, Java, JavaScript, or C++, "modules" share certain properties: a module tightly groups arbitrary code, isolates members that are internal, only exposes members that are explicitly exported, and declares dependencies on other modules. F# modules do not match these aspects ‒ they do not maintain explicit dependencies, are not isolated from other code in the project, and allow arbitrary extensions to place other members in the module (like in namespaces). Hence, they are not beneficial nor required for writing modular code any more than namespaces, classes, or individual files are. However, unlike namespaces, they offer deterministic sequential (at the file level) initialization of values within them. This is similar to *packages* in Lua, which are also initialized in a single file and returned as a table. For this reason, and for the similarity with Java's packages (which are also more like namespaces), `package` aligns more with the meaning and the intended usage of the code element (despite also being a polysemous term, e.g. NuGet packages).
 
 ## Type keywords
 _Problem_: Which types, if any, should be identifiable by keywords?
