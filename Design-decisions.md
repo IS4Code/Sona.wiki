@@ -1,15 +1,6 @@
 There are several decisions made during the shaping of the language that merit further elaboration. This page serves as an overview of those decisions, together with explanation.
 
-### Guiding principles
-
-There are several unifying reasons for many of the decisions outlined here, serving as a common ground for the design:
-
-* The language is defined in terms of F#'s capabilities, which not only defines what is and is not possible to express, but also shapes the process _how_ the features may be designed:
-  * The way a certain feature is expressed (a pattern, identifier, or a keyword/special symbol) should remain consistent with the way F# does it:
-    * In F#, the "this" object is a normal variable, whose name can be specified via `as` or through the specific member syntax. _Not_ using an identifier to refer to it would require both reserving a new keyword for this purpose, and picking a special unspeakable identifier for "this" to avoid conflating it with `@this`, the former being mapped to the latter. This not only complicates the processing of code with almost no observable difference in function, but prevents configurability and helpful suggestions from F#.
-    * Similarly, places where a particular identifier is expected for proper functioning cannot be expressed solely through a unifying keyword, as there is no guarantee that the identifier is actually mapped to the correct member. This includes constructor chaining, which requires the name of the type to be written out explicitly (there could be another item with that name, which could result in confusing diagnostics).
-    * Conversely, compiler features cannot be hidden behind a plain identifier, as that would require tracking the identifier definitions in scope. This applies to a far smaller area of features than the previous restrictions, such as `upcast`/`downcast` not being expressible as normal functions (because they cannot be defined as such in F#).
-      * A major deviation from this rule is generics. Unlike F#, a type parameter is not distinguished by any special syntax, which requires tracking of all identifiers used as type parameters.
+As the language is defined in terms of F#'s capabilities, a lot of these decisions are shaped by F#'s own limitations or opinions, affecting what it can express, which concepts are distinguished, and how certain programming areas are approached.
 
 ## Keywords or special symbols?
 _Problem_: In which locations should keywords be used, as opposed to special characters or operator-like constructs?
