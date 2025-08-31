@@ -157,6 +157,22 @@ A possible concern is performance ‒ being able to perform formatting whilst wr
 ### Configurability
 _Problem_: Should the user be able to change the function used for `echo`?
 
-_Decision_:  `echo` shall be configurable through `#pragma echo` and `#echo` to set the outputting function, which, by default, shall be `printfn`.
+_Decision_: `echo` shall be configurable through `#pragma echo` and `#echo` to set the outputting function, which, by default, shall be `printfn`.
 
 _Rationale_: For the aforementioned reasons, `echo` should append a newline by default, which however takes away from the convenience when newlines are not desirable. In addition, the user may wish to choose a different output function. There are two ways to enable this choice: `#pragma echo` works everywhere but can pick the function only from [`ExtraTopLevelOperators`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-core-extratopleveloperators.html) (`printf`, `printfn`, `eprintf`, `eprintfn`), while `#echo` only is usable only as a statement, but supports any arbitrary function value.
+
+# Type declarations
+
+## General syntax
+_Problem_: What should be the unifying form of type declarations, if any?
+
+_Decision_: All types shall be declared through the common form <code><i>modifiers</i> <i>kind</i> <i>name</i>(<i>parameters</i>) <i>members</i> end</code>, such as `class Name` or `public delegate Action(arg as int)`. There shall be no `type` keyword.
+
+_Rationale_: F# defines types through various syntax forms, such as `type C(i : int, s : string) = class ... end`, `type R = { i : int; s : string }`, `type U = | C1 | C2`, `type D = delegate of i : int * s : string -> unit`, or `exception E of i : int * s : string`, differing in how the kind of the type is expressed (a keyword or special syntax) and where it is expressed (in the "value" or at the front instead of `type`), how the parameters are expressed (a pattern or a type, even though individual tuple elements can be named), and even how the content is enclosed (inside the "value" or via `with`, conflating it with augmentations). There is no need for this inconsistency, and its elimination should result in clearer code, making it obvious what the kind of a type is by introducing keywords `class`, `struct`, `interface`, `enum`, `delegate`, `record`, `union`, `unit`, and `exception`. The contents of the type should be placed directly after its declaration and terminated via `end`, making it similar to `function`.
+
+## The "this" identifier
+_Problem_: How should the current object instance be identifiable?
+
+_Decision_: `self` shall be used for this purpose by default. This is not a keyword but a special identifier, and it is not a part of member syntax, its name instead being configurable via `#pragma self`. This decision does not extend to recursive object references (<code>as <i>name</i> in F#), because their use has additional runtime overhead.
+
+_Rationale_: This identifier can be specified in F# as a part of every member's definition, making it similar to an (implicit) parameter. There is however little value to having to pick a name for this identifier each time ‒ it would complicate the syntax, be prone to confusions, and require the programmer to think of it whenever defining an instance member. Conversely, there is value to being consistent by default. Since F# does not have any preference for a name for this identifier, it falls to Lua's choice of `self`. Nevertheless, for compatibility, consistency, or personal preference, the name should be configurable, and a pragma is a perfect pick (there is no harm to this decision, as the other and far worse option would be `#define this self`).
