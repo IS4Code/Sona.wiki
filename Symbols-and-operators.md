@@ -222,7 +222,7 @@ When the operand is in parentheses, any following member access pertains to the 
 
 Constructions are usable in the same place as conversions and have similar syntax, but they are used to construct instances of types and as such may take arbitrary arguments like in method calls, unlike conversions which accept only a single operand.
 
-* `new` constructs a new instance of an arbitrary type from arguments passed to its constructor. The type is inferred from context, or may be specified within `<…>`, thus `let list as List<> = new(capacity: 10)` is equivalent to `let list = new(capacity: 10) as List<>` or `let list = new<List<>>(capacity: 10)`.
+* `new` constructs a new instance of an arbitrary type from arguments passed to its constructor. The type is inferred from context, or may be specified within `<…>`, thus `let list as List<> = new(capacity = 10)` is equivalent to `let list = new(capacity = 10) as List<>` or `let list = new<List<>>(capacity = 10)`.
 
 Using a [named type](Built‐in-types#named-types) is also possible to achieve its construction, but this only happens when the constructor call is clearly indicated, i.e. via parentheses and as long as at least one of these conditions is met:
 * The parentheses are empty (e.g. `int()`).
