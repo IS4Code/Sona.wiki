@@ -34,7 +34,7 @@ Each individual pragma type has its own state stack, with the top state being th
 ### `push`
 ```antlr
 push_pragma:
-  '#pragma push' name args;
+  '#pragma' 'push' name args;
 ```
 
 `#pragma push` is used to push a new state on top of the stack of the pragma identified by `name`. Its effect is the same as using <code>#pragma <i>name</i> <i>args</i></code>, but can be reverted using <code>#pragma pop <i>name</i></code>.
@@ -51,7 +51,7 @@ This configures the `echo` pragma to use `printf` for the next line, and restore
 ### `pop`
 ```antlr
 push_pragma:
-  '#pragma pop' name;
+  '#pragma' 'pop' name;
 ```
 
 `#pragma pop` is used to remove the last pushed state of `name` and restore the previous state. It is an error if used without the corresponding prior `#pragma push`.
@@ -59,7 +59,7 @@ push_pragma:
 ### `echo`
 ```antlr
 echo_fragma:
-  '#pragma echo' name;
+  '#pragma' 'echo' name;
 ```
 
 `#pragma echo` configures the name of the function used by the subsequent `echo` statements, such as `printf`, `printfn`, `eprintf`, `eprintfn`.
@@ -67,7 +67,7 @@ echo_fragma:
 ### `newline`
 ```antlr
 newline_pragma:
-  '#pragma newline' string;
+  '#pragma' 'newline' string;
 ```
 
 `#pragma newline` sets the newline sequence used when outputting non-verbatim strings spanning multiple lines. It takes a string argument, such as `"\n"` or `"\r\n"`.
