@@ -12,7 +12,7 @@ Note that while the directive syntax resembles that used by the preprocessor in 
 
 ## Attributes
 
-[[Attributes]] offer means to attach information to code existing code elements. They come in two forms: local, starting with `#:`, `#item`, `#type`, `#method`, `#property`, `#return`, `#param`, `#field`, `#event`, or `#constructor`, followed immediately by a code element, and global, using `#program`, `#entry`, `#assembly`, or `#module`, usable as a top-level statement.
+[[Attributes]] offer means to attach information to existing code elements. They come in two forms: local, starting with `#:`, `#item`, `#type`, `#method`, `#property`, `#return`, `#param`, `#field`, `#event`, or `#constructor`, followed immediately by a code element, and global, using `#program`, `#entry`, `#assembly`, or `#module`, usable as a top-level statement.
 
 Inside the attribute syntax, using any sorts of parentheses (`(…)`, `[…]`, `{…}`) reverts back to the usual parsing rules within the parentheses, allowing newlines and insignificant whitespace as if outside the attribute. Additionally, a line ending with a comma (`,`) extends the directive to the next line.
 
