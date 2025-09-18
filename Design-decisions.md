@@ -76,7 +76,14 @@ _Rationale_: The syntax is beneficial for calling "constructor functions" like `
 ## Syntax of types
 _Problem_: What syntax to pick to express compound types? In F#, the types of expressions are usually written in a very different way from the expressions that produce them. For example, `fun (x, y) z -> ()` creates a value of type `_ * _ -> _ -> unit`.
 
-_Decision:_ To keep the syntax clearer, the types of functions, tuples, and similar shall be denoted in a way that matches the corresponding expressions, for example the type of `(0, 1)` is `(int, int)`, the type of `function(x as int) as int` is `function(int) as int`, and so on.
+_Decision_: To keep the syntax clearer, the types of functions, tuples, and similar shall be denoted in a way that matches the corresponding expressions, for example the type of `(0, 1)` is `(int, int)`, the type of `function(x as int) as int` is `function(int) as int`, and so on.
+
+## Optional parameters
+_Problem_: What syntax should be used for expressing native F# optional parameters for methods, and for passing options to them directly? In F#, the syntax is `?param : T` for the parameter, and `?param = value` when calling.
+
+_Decision_: The syntax shall be `param? as T` and `param = value?`, respectively.
+
+_Rationale_: While the syntax for optional parameters is a special case, it can still be read as a pattern, and treated accordingly. The pseudo-pattern `param? as T`, in this interpretation, would refer to a pseudo-operator `?`. To discern what this operator is supposed to mean, we observe that the pattern defines `param` to be of type `T?`, thus the full type-asserted pattern is `(param as T?)? as T`. This is similar to `some(param as T) as T?`, just in the opposite direction, therefore the `?` operator must be the inverse of `some`, extracting the wrapped value from the option. This operation would normally not succeed for `none`, but in this special case when the value is known to be immediately lifted to an option again, we can define `some(none?) = none`. This is enough reason to move `?` to the expression itself rather than the parameter name when calling, giving the benefit of using it in other positions. One of such positions is `return` in option functions (`function?(...)`), where being able to return an option directly could simplify code that would otherwise require a `switch`. With this readily available syntax, `return opt?` can be used for this purpose as well. This also necessitates `?` to be a postfix operator, because `return ?opt` would be ambiguous between `return?` and `?opt`.
 
 # Statements
 
