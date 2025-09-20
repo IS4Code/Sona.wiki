@@ -79,3 +79,11 @@ type_kind_pragma:
 ```
 
 These three pragmas are used to affect what kind of type is used by default for [tuples](Built‐in-types#tuples), [records](Built‐in-types#anonymous-records), and [options](Built‐in-types#options), taking a `struct` or `class` argument to indicate whether these types should have value or reference semantics.
+
+### `recursive`
+```antlr
+recursive_pragma:
+  '#pragma' 'recursive' ('on' | 'true' | 'enabled' | 'off' | 'false' | 'disabled');
+```
+
+`#pragma recursive` changes the semantics of all [variable bindings](Declarations#Variables) to be able to refer to the newly bound variables from within the expressions that initialize them.
