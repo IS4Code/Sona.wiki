@@ -12,7 +12,7 @@ variable_declaration:
     (',' pattern '=' expression)*;
 ```
 
-Each variable declaration consists of at least one *binding* that matches the result of the expression to the [pattern](patterns). The most common kind of pattern used for variables is the variable pattern, which consists of a single name with a lower-case first character, optionally followed by a type assertion via `as`:
+Each variable declaration consists of at least one *binding* that matches the result of the evaluated expression to the [pattern](patterns). The most common kind of pattern used for variables is the variable pattern, which consists of a single name with a lower-case first character, optionally followed by a type assertion via `as`:
 ```fsharp
 // `let` declaration binding the value 1 to the variable `a`:
 let a = 1
@@ -52,4 +52,16 @@ let
   r1 = { Other = r2 },
   r2 = { Other = r1 }
 #pragma pop recursive
+```
+
+## Functions
+
+Functions are named blocks of code that may be executed multiple times when the functions are called, optionally with variable parameters initialized by the values of the arguments passed in the call.
+
+### Syntax
+```antlr
+'inline'? 'function' identifier '?' ('(' (pattern ((',' | ';') pattern)*)? ')')+
+  ('as' type ';'?)?
+  statement*
+'end'
 ```
