@@ -72,11 +72,15 @@ The following table lists all existing operators, from the lowest precedence to 
 <tr>
 <th>Conversion/construction</th>
 <th colspan="4"><code>new</code>, <code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>unit</code>, <code>implicit</code>, <code>explicit</code>, <a href="Built‐in-types#named-types">type conversions</a></th>
-<td rowspan="2"><i>Not applicable</i>***</td>
+<td rowspan="3"><i>Not applicable</i>***</td>
 </tr>
 <tr>
 <th>Unary</th>
 <th colspan="4"><code>+</code>, <code>-</code>, <code>~</code>, <code>!</code>, <code>#</code></th>
+</tr>
+<tr>
+<th>Special marker</th>
+<th colspan="4"><code>!</code>, <code>?</code></th>
 </tr>
 <tr>
 <th rowspan="2">Member access</th>
@@ -171,8 +175,6 @@ The `..` operator constructs a sequence type ([`.. and else`](Built‐in-types#t
 * If the operands are both [`string`](https://learn.microsoft.com/en-us/dotnet/api/system.string) or [`list`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-collections-list-1.html), the result is the concatenation of them, as a new object of the same type.
 * If the operands are sequences (`..`), the result is the concatenation of those sequences, lazily evaluated (as `..`).
 
-`..` is also used as a pseudo-operator in constructions of tuples, sequences, and collections, as well as function calls, where it serves as the spread operator (extracts individual elements from a container instead of using it as a single element).
-
 ### Bitwise/functional
 
 The operators `&`, `|`, `^`, `<<`, and `>>` are overloaded, depending on the types of their arguments:
@@ -229,3 +231,12 @@ Using a [named type](Built‐in-types#named-types) is also possible to achieve i
 * There are more than one argument (`string('a', 3)`).
 * Field assignment is used (`string(value = ['x', 'y'])`).
 * The spread pseudo-operator is used.
+
+### Pseudo-operators
+
+There are several special operators usable only in certain situations:
+
+* The discard operator `!` indicates that the result of an expression is unimportant, and there should be no error when it is not observed. It is usable only after an expression forming the body of a statement. In other positions, the `void` operator can be used to a similar effect (producing `unit` from any value).
+* The pre-lowering operator `?` is usable only as the immediate expression returned by an optional (`?`) function, or the value of a named argument. It indicates that the value is already an option type and thus should not be lifted to one before being bound to the parameter/function return.
+* The `follow` operator is usable in computation blocks, either as a lone statement or combined with statements that support it (variable declarations, `return`, `yield`, `switch`, `while`, etc.).
+* The unary `..` operator is used in constructions of tuples, sequences, and collections, as well as function calls and `yield`, where it serves as the spread operator (extracts individual elements from a container instead of using it as a single element).
