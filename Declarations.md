@@ -69,6 +69,8 @@ function_declaration:
 
 The function declaration is indicated by the `function` keyword, preceded by optional modifiers, and followed by the name of the function and its parameters, each expressed by a total [pattern](Patterns).
 
+When the name of the function is followed by `?`, it indicates `return` in the function is [optional](#optional-return).
+
 #### Parameters
 
 Due to the way the underlying F# runtime exposes functions, there are two styles of function parameters/arguments:
@@ -170,3 +172,129 @@ inline function f()
   f()
 end
 ```
+
+### Optional `return`
+
+Function returns are statically typed, which means that the type must be known to the compiler, which enforces it in all locations where a value is returned from the function. This includes the implicit return at the end (equivalent to `return unit`), meaning a normal function is not allowed to combine both `return` and `return val` for non-`unit` values.
+
+This can be changed by marking the function as _optional_, via `?` after its name. This has the following effects:
+
+* The function's return type is enforced to be [`?`](Built‐in-types#options), which is also automatically appended after the return type when stated explicitly (i.e. `function f?() as int` returns `int?`).
+* When `return` is used to return from the function with no value, it is treated as `return none`.
+* When `return` is used to return a value from the function, it is treated as `return some`, wrapping the value in an option.
+* The [`?` pseudo-operator](Symbols-and-operators#pseudo-operators) may be used in combination with `return` to mark a pre-existing option that should be returned directly, without implicit `some`.
+
+Optional functions are effectively syntactic sugar to aid when writing functions that may or may not return a useful value:
+```fs
+function f1?() as int
+  ...
+end
+
+function f2?()
+  if x then
+    return 1 // returns `some 1`
+  end
+
+  if y then
+    return // returns `none`
+  end
+
+  if z then
+    return f1()? // returns whatever f1 returns
+  end
+
+  // Also returns `none` here
+end
+```
+
+It should be noted that the implementation of the `some` and `none` as used to explain the behaviour of `return` here is kept unchanged throughout the function, matching the return type, even when [`#pragma option`](Directives#tuple-record-option) is used to change the implementation.
+
+## Case functions
+
+Case functions, also known as active patterns, discriminators, or recognizers, are a special category of functions that can be used in [patterns](Patterns#named-patterns), to either test a value for a particular custom condition, extract its components or other relevant values, or both. They are especially useful to treat native .NET types with the same convenience as records or unions.
+
+### Syntax
+
+```antlr
+case_function_declaration:
+  'inline'? 'case' 'function' (identifier | '(' identifier ('or' identifier)* ')') '?' ('(' (pattern ((',' | ';') pattern)*)? ')')+
+    ('as' type ';'?)?
+    statement*
+  'end';
+```
+
+The syntax and interpretation of case functions is very similar to that of regular functions, with these differences:
+* The `case` keyword is used immediately before `function`.
+* The last _curried_ parameter of the function receives the matched value. Any previous parameters receive normal arguments when the function is used in a pattern.
+* When used in a pattern, the last _curried argument_ of the function contains the pattern the result of the function must match.
+* A set of identifiers may be used instead of a name, wrapped in parentheses, indicating multiple alternative labels, similarly to union cases.
+* Any of the identifiers forming the name of the pattern may be used inside of the function to construct a value indicating that case.
+
+### Deconstructing patterns
+
+The simplest category of case functions are those used for deconstructing, i.e. to extract individual components of a value. Such a case function may return a single value, or multiple wrapped in a tuple, allowing to process the result in another pattern:
+```vb
+// `c` receives the matched value.
+case function Color(c as Color)
+  return (c.R, c.G, c.B, c.A)
+  // Equivalently:
+  return Color(c.R, c.G, c.B, c.A)
+end
+
+switch Color.Red
+case Color(r, g, b, a) do
+  echo $"rgba({r}, {g}, {b}, {a})"
+// No else needed.
+end
+
+// Simple deconstruction without switch:
+let Color(r, g, b, a) = Color.Red
+```
+
+### Multi-case patterns
+
+When multiple identifiers are used, the case function is treated as returning a union of multiple cases, each corresponding to one of the identifiers. A value of that case is formed by using its identifier, optionally followed by parentheses to indicate values wrapped in that case:
+```vb
+case function(Empty or One or Many)(array as [])
+  switch array.Length
+  case 0 do
+    return Empty
+  case 1 do
+    return One(array[0])
+  else
+    return Many(array[0], array[1])
+  end
+end
+
+switch [1, 2, 3]
+case One(a) do
+  ...
+case Many(a, b) do
+  ...
+case Empty
+  ...
+end
+```
+Like with other total patterns, the compiler understands that the `switch` cases are exhaustive, and does not require `else`.
+
+## Partial patterns
+
+A partial pattern is indicated by `?` following the case function name. This has similar semantics related to `return` as normal partial functions, but also means that the case function may not match certain inputs for which it returns `none`.
+
+```vb
+case function Int?(str as string)
+  let result = Int32.TryParse(str)
+  if result.Item1 then
+    return result.Item2
+  end
+end
+
+switch "42"
+case Int(i) do
+  echo $"{i:d}"
+else
+  echo "not an integer"
+end
+```
+
+Partial multi-case patterns are not supported. If multiple cases are necessary, it is always possible to add another one that conveys the meaning of `none`.
