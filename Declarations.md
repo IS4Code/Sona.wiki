@@ -298,3 +298,10 @@ end
 ```
 
 Partial multi-case patterns are not supported. If multiple cases are necessary, it is always possible to add another one that conveys the meaning of `none`.
+
+Like in normal functions, using the `?` pseudo-operator after a value in `return` indicates that the value should be used directly, without wrapping in an option type. This works even on `bool` values, useful in situations when the pattern is not supposed to have any results:
+```vb
+inline case function NonZero?(num)
+  return (num != LanguagePrimitives.GenericZero)?
+end
+```
