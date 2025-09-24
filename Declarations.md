@@ -277,7 +277,7 @@ end
 ```
 Like with other total patterns, the compiler understands that the `switch` cases are exhaustive, and does not require `else`.
 
-## Partial patterns
+### Partial patterns
 
 A partial pattern is indicated by `?` following the case function name. This has similar semantics related to `return` as normal partial functions, but also means that the case function may not match certain inputs for which it returns `none`.
 
