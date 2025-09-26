@@ -92,20 +92,18 @@ The `try` statement executes a given block and handles exceptions thrown within 
 try_statement:
   'try'
     statements
-  ('case' pattern ('when' expression)? 'do'
+  (('case' | 'catch') pattern ('when' expression)? 'do'
     statements)*
-  ('else'
-    statements)?
   ('finally'
     statements)?
   'end';
 ```
 
-The `case` and `else` branches have the same interpretation as in `switch`, but match the exception raised by the main body of the statement. The `finally` branch is executed in all situations upon leaving the statement, regardless of an exception being thrown. Unhandled exceptions are thrown outside of the statement.
+When an exception is raised from within the `try` branch, it is matched against the `case`/`catch` branches that follow, as an instance of type `System.Exception`. A `case` branch has the same interpretation as in `switch`, while a `catch` branch permits narrowing the exception type to that required by the pattern, i.e. <code>catch <i>pattern</i> do</code> is synonymous to <code>case is <i>pattern</i> do</code>. The `finally` branch, if present, is executed in all situations upon leaving the statement, regardless of an exception being thrown. Unhandled exceptions are thrown outside of the statement.
 
-At least one of the `case`, `else`, or `finally` branches must be present.
+Unlike in `switch`, there is no `else` branch, because there is no requirement to match all exceptions thrown from within the `try` branch. To catch every exception, use `case e do` and handle `e` accordingly.
 
-Within `try` and `finally`, the `break` and `continue` statements are permitted and control of the enclosing statement that supports them. Within `case` or `else`, only the `continue` statement with an expression is permitted, accepting an `Exception` value.
+At least one of the `case`, `catch`, or `finally` branches must be present. Using the `break` and `continue` statements within any branch of the statement is not supported.
 
 ## Syntactic categories
 
