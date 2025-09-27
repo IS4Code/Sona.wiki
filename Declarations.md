@@ -107,6 +107,11 @@ drawLine(p1; p2)
 let drawTo = drawLine(p1)
 drawTo(p2)
 drawTo(p3)
+
+// Both forms may be combined:
+function drawLine(x1, y1, z1; x2, y2, z2)
+  ...
+end
 ```
 
 #### When to use tupled and curried parameters
@@ -115,7 +120,8 @@ When unsure about which style to use for new functions, it is reasonable to defa
 
 There are no performance differences between the two styles of parameters when the function is called normally. However, there are other caveats associated with both styles:
 
-* As mentioned, the tupled form may also be satisfied with a single value that is deduced to be a tuple. This may be unintended
+* Since the curried form is satisfied with fewer values that required, forgetting an argument at the end results in a valid expression that evaluates to a function. This kind of mistake is prevented when the function is used directly in a statement, but if its result is passed to a generic function, boxed, or ignored, the function will likely never run.
+* As mentioned, the tupled form may also be satisfied with a single value that is deduced to be a tuple. This may be unintended and when interacting with generic code, such a mistake could go unnoticed, however, it is safer than the curried form since triggering this requires forgetting all but one arguments.
 
 When using the curried form, it is recommended to use `;` when the parameters are meant to be used together, and individual `(`…`)` packs when separately:
 
@@ -207,7 +213,7 @@ function f2?()
 end
 ```
 
-It should be noted that the implementation of the `some` and `none` as used to explain the behaviour of `return` here is kept unchanged throughout the function, matching the return type, even when [`#pragma option`](Directives#tuple-record-option) is used to change the implementation.
+It should be noted that the implementation of `?`, `some`, and `none`, as used to explain the behaviour of `return` here, is kept unchanged throughout the function, matching the return type, even when [`#pragma option`](Directives#tuple-record-option) is used to change the implementation.
 
 ## Case functions
 
