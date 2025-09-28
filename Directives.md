@@ -56,6 +56,14 @@ push_pragma:
 
 `#pragma pop` is used to remove the last pushed state of `name` and restore the previous state. It is an error if used without the corresponding prior `#pragma push`.
 
+### `once`
+```
+once_pragma:
+  '#pragma' 'once' name args;
+```
+
+`#pragma once` can serve as a replacement for `#pragma push` in situations when the effect of the pragma is supposed to apply to only one code element. The program is invalid if a normal `#pragma` or `#pragma push` is used while a `#pragma once` for that same pragma is in use, or if the program ends and there is no code element that utilizes it.
+
 ### `echo`
 ```antlr
 echo_fragma:
@@ -72,6 +80,8 @@ newline_pragma:
 
 `#pragma newline` sets the newline sequence used when outputting non-verbatim strings spanning multiple lines. It takes a string argument, such as `"\n"` or `"\r\n"`.
 
+The particular value of `#pragma newline` is consistent across any single string literal, even if its value is changed anywhere inside of it.
+
 ### `tuple`, `record`, `option`
 ```antlr
 type_kind_pragma:
@@ -79,6 +89,24 @@ type_kind_pragma:
 ```
 
 These three pragmas are used to affect what kind of type is used by default for [tuples](Built‐in-types#tuples), [records](Built‐in-types#anonymous-records), and [options](Built‐in-types#options), taking a `struct` or `class` argument to indicate whether these types should have value or reference semantics.
+
+### `collection`
+```antlr
+type_kind_pragma:
+  '#pragma' 'collection' ('array' | 'list');
+```
+
+Changes the type of collection expressions and types (`[]`) between arrays and lists.
+
+With `#pragma collection array` (the default):
+
+* An expression `[a, b, …]` creates a value of type `array<>`.
+* The types `[]` and `T[]` correspond to `array<>` and `array<T>`.
+
+With `#pragma collection list`:
+
+* An expression `[a, b, …]` creates a value of type `list<>`.
+* The types `[]` and `T[]` correspond to `list<>` and `list<T>`.
 
 ### `recursive`
 ```antlr
