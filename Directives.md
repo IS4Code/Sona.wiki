@@ -88,7 +88,7 @@ type_kind_pragma:
   '#pragma' ('tuple' | 'record' | 'option') ('class' | 'struct');
 ```
 
-These three pragmas are used to affect what kind of type is used by default for [tuples](Built‐in-types#tuples), [records](Built‐in-types#anonymous-records), and [options](Built‐in-types#options), taking a `struct` or `class` argument to indicate whether these types should have value or reference semantics.
+These three pragmas are used to affect what kind of implementation type is used by default for [tuples](Built‐in-types#tuples), [records](Built‐in-types#anonymous-records), and [options](Built‐in-types#options), taking a `struct` or `class` argument to indicate whether these types should have value or reference semantics.
 
 ### `collection`
 ```antlr
@@ -96,7 +96,7 @@ type_kind_pragma:
   '#pragma' 'collection' ('array' | 'list');
 ```
 
-Changes the type of collection expressions and types (`[]`) between arrays and lists.
+Changes the implementation type of collection expressions and types (`[]`) between arrays and lists.
 
 With `#pragma collection array` (the default):
 
@@ -115,3 +115,13 @@ recursive_pragma:
 ```
 
 `#pragma recursive` changes the semantics of all [variable bindings](Declarations#Variables) to be able to refer to the newly bound variables from within the expressions that initialize them.
+
+### `forwardref`
+```antlr
+forwardref_pragma:
+  '#pragma' 'forwardref';
+```
+
+`#pragma forwardref` enables forward referencing of elements in [packages](Declarations#Packages) that are in its effect. This allows package-level code to refer to elements in the same package declared further in the code. This has some limitations:
+* It is not possible to call forward-referenced `inline` functions.
+* Initialization of variables that depend on variables declared later may require runtime checks ensuring the variables are properly initialized before use.
