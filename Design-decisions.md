@@ -1,6 +1,9 @@
 There are several decisions made during the shaping of the language that merit further elaboration. This page serves as an overview of those decisions, together with explanation.
 
-As the language is defined in terms of F#'s capabilities, a lot of these decisions are shaped by F#'s own limitations or opinions, affecting what it can express, which concepts are distinguished, and how certain programming areas are approached.
+As the language is defined in terms of F#'s capabilities, a lot of these decisions are shaped by F#'s own limitations or opinions, affecting what it can express, which concepts are distinguished, and how certain programming areas are approached. Examples of situations that are constrained by F#'s own decisions are:
+* Because member resolution is left to be performed by F#, it is not known what a particular identifier resolves to. For this reason, operations on arbitrary symbols cannot vary based on the kind of the element, such as function or constructor calls, tupled or curried form between functions and methods, and so on.
+* Field assignments in constructor calls and custom attributes cannot distinguish between parameters and properties, because both use `=`.
+* Function call syntax in patterns must match function call syntax in expressions. The reason is that F# does not differentiate expression arguments and pattern arguments in syntax, so a pattern `P(x)` could either match the result of active pattern `P` to a variable pattern, creating `x`, or, if `P` has parameters, transform the inner pattern _visually_ to an expression tree and reference a pre-existing variable `x`.
 
 # General syntax
 
