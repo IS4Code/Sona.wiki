@@ -312,6 +312,17 @@ inline case function NonZero?(num)
 end
 ```
 
+### Referencing case functions by name
+
+A pre-existing case function may be referenced in expressions as an actual function by using the `case` keyword, followed by the name formed the same way the case function was declared, i.e. using parentheses, `or`, and `?` to indicate the type and labels of the function:
+
+```vb
+let arrayTest = case (Empty or One or Many)
+let nonZeroTest = case NonZero?
+```
+
+If the case function is a member of a package, its name is put after the `case` keyword, such as `case Patterns.NonZero?`.
+
 ## Packages
 
 Packages are isolated groupings of code elements (types, functions, and variables) with deterministic initialization.
