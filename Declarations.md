@@ -311,3 +311,18 @@ inline case function NonZero?(num)
   return (num != LanguagePrimitives.GenericZero)?
 end
 ```
+
+## Packages
+
+Packages are isolated groupings of code elements (types, functions, and variables) with deterministic initialization.
+
+### Syntax
+
+```antlr
+package_declaration:
+  'package' identifier
+    statement*
+  'end';
+```
+
+The `package` keyword is followed by the name of the new package and its contents, including arbitrary statements or declarations.
