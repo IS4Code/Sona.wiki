@@ -6,7 +6,7 @@ attribute_group:
   ('#:' | '#' target ':'?) attribute (',' attribute)* (':#' | '#' | EOL);
 
 attribute:
-  name argument*;
+  name? argument*;
 ```
 Attributes use the directive syntax, started either by `#:` or the specific attribute target (described below), followed by the name of the attribute and its arguments. Unlike regular code, whitespace is significant ‒ successive arguments must be separated by whitespace, and newline is used (but not required) to end the attribute. In-line syntax without newlines is possible as well, by using `:#` or just `#` (whichever is more aesthetically pleasing) to end the attribute. Multiple attributes may be specified in a single group, separated by `,`.
 
@@ -16,6 +16,9 @@ There are several options how to make the attribute *not* end with a newline:
 * By using parentheses. Expressions in `(`…`)`, `[`…`]`, `{`…`}` are parsed using the usual rules, skipping any whitespace.
 
 The <code><i>argument</i></code> may be any unary expression, potentially preceded by a name followed by `=`, which assigns the expression to a particular property of the attribute. The expression may also be written in parentheses, which makes using arbitrary binary operators possible.
+
+If <code><i>name</i></code> is omitted, the first argument is used to determine the particular attribute:
+* String literals produce the [`CompiledName`](https://fsharp.github.io/fsharp-core-docs/reference/fsharp-core-compilednameattribute.html) attribute.
 
 ### Examples
 The following example attaches the [`System.ComponentModel.DescriptionAttribute`](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.descriptionattribute) attribute to a function. Like in other languages, the `Attribute` suffix is optional.
