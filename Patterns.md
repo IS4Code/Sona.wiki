@@ -37,11 +37,17 @@ Construction patterns share the same syntax with tuples, arrays, and non-anonymo
 
 A pattern in the form <code>with { <i>field</i> = <i>pattern</i>, … }</code> (similar to a record pattern) is a member-testing pattern, matching the values of the object's members with the individual patterns. Similarly to record patterns, omitted values result in variables of the same name as the member.
 
+## Relational patterns
+
+A pattern starting with a relational operator `==`, `!=`, `<`, `>`, `<=`, `>=` is a relational pattern, comparing the matched value to the value obtained by evaluating the _expression_ to the right of the operator. Even though the expression is not required to be constant; due to F#'s rules, it must still be a syntactically valid pattern, so it is best to avoid using complex expressions there.
+
+Field assignments in record and member-testing patterns also allow a shorthand syntax when a relational operator is used instead of the `=`, such as `with { Length > 0 }`.
+
 ## Regular expressions
 
 A pattern in the form of <code>/<i>regular expression</i>/<i>options</i>-<i>options</i></code> indicates a _[regular expression](https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference)_, a special kind of pattern for matching strings. The syntax follows closely that of the [`Regex`](https://learn.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex) class in .NET, however there are several differences:
 
-* **Any literal use** of the characters `/`, `(`, `[`, `{`, `)`, `]`, `}`, `#`, _must_ be escaped via `\`, even if they are used in a position where escaping would be unnecessary for normal regular expressions. Additionally, the pattern must not span multiple lines ‒ `\r`/`\n` should be used instead.
+* **Any literal use** of the characters `/`, `(`, `[`, `{`, `)`, `]`, `}`, `#`, `"`, `'`, _must_ be escaped via `\`, even if they are used in a position where escaping would be unnecessary for normal regular expressions. Additionally, the pattern must not span multiple lines ‒ `\r` or `\n` should be used instead.
 * The regular expression is matched as culture-invariant, with the explicit capture option (`n`) set.
 * The terminating `/` character may be followed by option overrides, similarly to the [`(?imnsx-imnsx)`](https://learn.microsoft.com/en-us/dotnet/standard/base-types/miscellaneous-constructs-in-regular-expressions#inline-options) construct in .NET.
 * Within the pattern, a special token `(?{` is recognized, indicating an extracted capture group pattern, lasting until the terminating `}`. This pattern receives the sub-match value of the regular expression that follows:
