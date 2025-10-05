@@ -18,7 +18,7 @@ Inside the attribute syntax, using any sorts of parentheses (`(…)`, `[…]`, `
 
 ## Inline source
 
-[Inline F# source](Inline-F%23-source) can be embedded using `#inline`. It can be used as a stand-alone statement, expression, type, or pattern, to insert a piece of F# code in its place, up until `#endinline`.
+[Inline source code](Inline-source-code) can be embedded using `#inline`. It can be used as a stand-alone statement, expression, type, or pattern, to insert a piece of F# code in its place, up until `#endinline`.
 
 ## Pragmas
 
