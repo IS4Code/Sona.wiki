@@ -7,7 +7,7 @@ Variable declarations define named slots to store values into, to be identified 
 ### Syntax
 ```antlr
 variable_declaration:
-  ('let' | 'var' | 'use' 'var'? | 'const')
+  ('let' | 'var' | 'use' 'var'? | 'const' | 'lazy')
     pattern '=' expression
     (',' pattern '=' expression)*;
 ```
@@ -38,6 +38,7 @@ Depending on the keyword used to declare the variables, their semantics differ:
 * `var` defines mutable variables, whose value can be changed later via `=`.
 * `use` defines variables of types that implement `System.IDisposable`, supporting deterministic cleanup. When such variables go out of scope, `Dispose` is automatically called on their values. When `use var` is used, the variables are mutable.
 * `const` defines compile-time constants, which may be used in places where compile-time constant expressions are required (such as attributes).
+* `lazy` defines variables whose values are computed only at the point of usage. If multiple variables are defined in a single declaration, they are initialized at the same time, in the same order as defined.
 
 The same variable may be re-defined multiple times, unless the definition would result in a package or type member with the same name. Normally, the names of the newly bound variables are not visible in the expressions that initialize them, however this can be changed using `#pragma recursive`:
 ```rust
