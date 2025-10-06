@@ -17,14 +17,42 @@ The `if` statement evaluates a series of conditions and executes the first branc
 ### Syntax
 ```antlr
 if_statement:
-  'if' expression 'then'
+  'if' (expression | 'let' pattern '=' expression ('when' expression)?) 'then'
     statements
-  ('elseif' expression 'then'
+  ('elseif' (expression | 'let' pattern '=' expression ('when' expression)?) 'then'
     statements)*
   ('else'
     statements),
   'end';
 ```
+
+It is possible to combine `if` with variable assignment and pattern matching using the syntax <code>if let <i>pattern</i> = <i>expression</i> then</code>. This construct shares semantics with [`switch`](#switch), i.e. it tests the result of the expression against the pattern, and proceeds into the block after `then` only if the pattern successfully matches.
+
+### Examples
+The following code obtains an instance of `int?` (an `int` option) and tests if it actually contains a value (by matching against `some num`). If so, it also ensures that the value is greater than 0 before proceeding:
+```vb
+let numOption = some 42
+if let some num = numOption when num > 0 then
+  ...
+else
+  ...
+end
+```
+<details>
+  <summary>F# source</summary>
+
+```fs
+let numOption = ValueSome 42
+match numOption with
+| ValueSome num when num > 0 ->
+ ...
+ ()
+| _ ->
+ ...
+ ()
+```
+
+</details>
 
 ## `while`
 The `while` statement repeatedly executes a block in a loop while a condition is `true`. The condition is re-evaluated upon each entry into the loop. Inside the statement, `break` and `continue` may be used to skip the rest of the block and exit the statement or re-enter it from the beginning, respectively.
