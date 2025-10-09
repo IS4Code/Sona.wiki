@@ -84,7 +84,7 @@ The `for…in` statement iterates over all elements in a given sequence, repeate
 ### Syntax
 ```antlr
 for_statement:
-  'for' variable 'in' (
+  'for' pattern 'in' (
     expression |
     expression '..' expression ('by' expression)
   ) 'do'
