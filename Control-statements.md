@@ -60,10 +60,12 @@ The `while` statement repeatedly executes a block in a loop while a condition is
 ### Syntax
 ```antlr
 while_statement:
-  'while' expression 'do'
+  'while' (expression | 'let' pattern '=' expression ('when' expression)?) 'do'
     statements
   'end';
 ```
+
+Like with [`if`](#if), pattern-matching is possible within the condition, causing the loop to end as soon as the pattern is not matched or the `when` clause evaluates to `false`.
 
 A special version of the statement, `while true do` (or any version with `true` wrapped in parentheses), can be used to loop forever, unless the loop is interrupted or an exception is thrown. This version may be regarded as terminating.
 
