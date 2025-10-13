@@ -5,9 +5,9 @@ Computation blocks are operated using a combination of the `with` statement and 
 ## `with`
 The `with` statement (not to be confused with the [`with` operator](Symbols-and-operators#with) or the [`with` pattern](Patterns#member-testing-patterns)) is used to transform the current scope into an isolated computation block. This has the following effects:
 * The expression following `with` is evaluated and used to retrieve a _builder_ object that defines the computation type and its operations.
-* The `follow` operator becomes available (and possibly other custom operations via new statements), translated into method calls on the builder.
+* The [`follow`](#follow) operator becomes available (and possibly other custom operations usable as statements), translated into method calls on the builder.
 * The whole block starting from the `with` statement up until the end of the scope becomes the result of the block, as if `return` was called instead of `with`. This object corresponds to the operations performed in the block, or their result, in a manner defined by the workflow.
-* Since there is no requirement that the code following `with` is executed at the point the result is created, it is not possible to have any additional statements following the whole block containing the `with` statement.
+* Since there is no requirement that the code following `with` is executed at the point the result is created, it is not possible to have any additional statements following the whole block containing the `with` statement, unless that block is properly terminated. For this reason, a non-closed `with` block also cannot be in a loop or a `try` block (or an implicit `try` created by `use`). To bypass these restrictions and make returning explicit, `return inline do with` can be used to open a new isolated block as the returned expression.
 
 ### Syntax
 ```antlr
@@ -15,29 +15,13 @@ with_statement:
   'with' expression;
 ```
 
-### Example
-The most common usage of computation blocks is for asynchronous programmings. The monadic bind operation invoked via `follow` is generally called "await" in this context, and represents scheduling the next piece of code to be executed only when another asynchronous operation completes:
-```vb
-function messages()
-  with async
-
-  echo "Start"
-  follow Async.Sleep(1000)
-  echo "After 1 second"
-  follow Async.Sleep(2000)
-  echo "After 2 seconds"
-end
-```
-The `async` workflow supports controlling many aspects of the asynchronous operation, including lazy execution and cancellation. By default, objects created via `async` need to be explicitly executed:
-```vb
-let t = messages()
-// No execution yet
-Async.StartImmediate(t)
-// "Start" shown
-```
+### Examples
+See the [`follow`](#follow) keyword for examples.
 
 ## `follow`
-The `follow` keyword is usable both as a single statement, and as a part of other statements, to invoke the monadic "bind" operation using the workflow previously set via `with`. It receives a single argument that is a "wrapped" object (such as an asynchronous operation), and it "unwraps" it (e.g. retrieves its result).
+The `follow` keyword is usable both as a single statement, and as a part of specific other statements, to "unwrap" its sole argument using the workflow previously entered via `with`. The use of this keyword is translated into invoking the monadic "bind" operation on the builder object previously retrieved during `with`, together with a function (formed from the rest of the block after `follow`) that takes the "unwrapped" value as its argument, leaving it to the builder to decide how to bind the function to the argument of `follow`, and when to execute it.
+
+The name of this keyword is modelled after "await" in other languages, but meant to denote an action that is deliberately vague in terms of spatial, temporal, or existential definiteness. Unlike "unwrap" in some languages, `follow` "always succeeds" since situations that may be considered "exceptional" (such as a value not being present) are nonetheless valid (and handled by the builder).
 
 ### Syntax
 ```antlr
@@ -58,3 +42,24 @@ Each usage of `follow` is used for a different purpose:
   * As the immediate argument of `return`, `yield`, `yield return`, or `continue`.
   * As the immediately assigned value in an assignment statement, variable declaration, [`if let`](Control-statements#if) or [`while let`](Control-statements#while). If multiple variables are declared in a single statement, all of their initialisation expressions must use `follow`.
   * As the condition in `if`, `while`, or `repeat…until`, the tested value in `switch`, and the collection in `for…in`. In most of these situations, the support is just syntactic sugar over assigning the value first to a variable and then using it.
+
+### Example
+The most common usage of computation blocks is for asynchronous programming. The monadic bind operation invoked via `follow` is generally called "await" in such contexts, and represents scheduling the next piece of code to be executed only when another asynchronous operation completes:
+```vb
+function messages()
+  with async
+
+  echo "Start"
+  follow Async.Sleep(1000)
+  echo "After 1 second"
+  follow Async.Sleep(2000)
+  echo "After 2 seconds"
+end
+```
+The `async` workflow supports controlling many aspects of the asynchronous operation, including lazy execution and cancellation. By default, objects created via `async` need to be explicitly executed:
+```vb
+let t = messages()
+// No execution yet
+Async.StartImmediate(t)
+// "Start" shown
+```
