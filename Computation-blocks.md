@@ -35,7 +35,7 @@ follow_expression:
   'follow' unary_expression;
 ```
 
-Each usage of `follow` is used for a different purpose:
+Each version of `follow` is used for a different purpose:
 * As a simple statement, the unwrapped value must be of type `unit`. This is analogous to an asynchronous operation with no direct result, or an option type indicating the presence of a value but not necessarily the value itself, and so on.
 * When the statement is followed by `!` (if unary operators are necessary, the expression must be in parentheses), the result of the operation is explicitly discarded, even if it is non-`unit`.
 * As an expression, this pseudo-operator is usable only:
@@ -63,3 +63,14 @@ let t = messages()
 Async.StartImmediate(t)
 // "Start" shown
 ```
+
+## `follow with`
+The `follow with` statement combines both `follow` and `with` into a statement that can serve as a shorthand for `follow inline do with`, i.e. executes the rest of the block in the requested workflow, but continues the original code when it finishes. This has the benefit of exposing any side effects and flow control from inside of the computation block to the outside ‒ using `return`, `break`, or `continue` affects the enclosing blocks naturally.
+
+### Syntax
+```antlr
+follow_with_statement:
+  'follow' 'with' expression;
+```
+
+Use of this statement is possible only when the outer workflow supports `follow` on the wrapper type of the inner workflow, and sensible only if it guarantees the code will be executed fully before it continues with the remaining code.
