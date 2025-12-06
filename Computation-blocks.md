@@ -1,9 +1,9 @@
 Computation blocks offer a general way to extend the capability of statements and expressions within a particular scope, by interpreting these operations using a particular workflow. Depending on the design of such a workflow (represented by a pre-existing builder object), simple code may express complex semantics such as asynchronous continuations, parallelism, option binding, or any other sort of monadic operation.
 
 There are several special statements whose use is facilitated in computation blocks, namely:
+* [`with`](#with) ‒ used to "enter" a computation block, using its argument as the new builder. Also present in statements `follow with` and `yield with`.
 * [`follow`](#follow) ‒ generalized "await". Also available in combination with individual other statements as a pseudo-operator.
-* [`yield`](#yield) ‒ outputs a value out from the computation. Also related to `yield return` and `yield break`.
-* [`with`](#with) ‒ used to "enter" a computation block, using its argument as the new builder. Also in statements `follow with` and `yield with`.
+* [`yield`](#yield) ‒ outputs a value out from the computation. Also similar to `yield return` and `yield break`, even though those are technically different.
 * The builder may also define any other operations, which are exposed as custom unqualified statements, and is also responsible for interpreting statements like `return`, `try`, `while`, etc.
 
 ### Computation modes
@@ -17,7 +17,7 @@ The single-valued mode is the initial mode of any isolated block of code (a pack
 
 The sequence-like mode is enabled by `{`…`}` and `[`…`]` used for collection construction, after `with..`, and in iterator functions:
 * `yield break` is supported everywhere to terminate the sequence. Its use is implicit at the end of the block.
-* `return` is not supported. To actually use the builder's implementation, `yield return` must be used instead, but it does not stop the execution.
+* `return` is not supported. To refer to the builder's implementation of `Return`, `yield return` must be used instead, but it does not stop the execution.
 * If no custom builder is provided, the block results in an object of type `..` (a sequence), lazily executed.
 
 Importantly, the mode of execution itself does not affect whether `return`, `yield`, or `follow` is available in the first place, as this is what the builder object decides. By default (or after `with()` or `with..()`) the default (global) builder is used, which defines `follow` for a few common types, such as:
@@ -85,7 +85,7 @@ with_statement:
   ('follow' | 'yield')? 'with' '..'? (expression | '(' ')');
 ```
 
-The argument of `with` affects the (mode)[#computation-modes] in which the statements after it operate ‒ if `..` is used, the rest of the block is treated as a sequence of value, with no final value (`return` is disabled). If `()` is used, the default builder is used, switching to the immediate implementation of `follow`, and interpreting `yield` as creating simple sequences (type `..`).
+The argument of `with` affects the [mode](#computation-modes) in which the statements after it operate ‒ if `..` is used, the rest of the block is treated as a sequence of value, with no final value (`return` is disabled). If `()` is used, the default builder is used, switching to the immediate implementation of `follow`, and interpreting `yield` as creating simple sequences (type `..`).
 
 The permitted usage of this statement depends on its actual form (`with`, `follow with`, etc.):
 * Without any other modifier prior to `with`, the whole block starting from the `with` statement up until the end of the scope becomes the result of the outer block, as if `return` was called instead of `with`. This object corresponds to the operations performed in the block, or their result, in a manner defined by the workflow. Additionally, since there is no requirement that the code following `with` is executed at the point the result is created, it is not possible to have any additional statements following the whole block containing the `with` statement, unless the inner block is properly terminated. A `with` block also cannot be in a `try` block (or an implicit `try` created by `use`) because its effect cannot be observed from within the workflow. To bypass these restrictions and make returning explicit, `return inline do with` can be used to open a new isolated block as the returned expression, or one of the other combining keywords can be used.
