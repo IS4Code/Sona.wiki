@@ -91,3 +91,72 @@ The permitted usage of this statement depends on its actual form (`with`, `follo
 * Without any other modifier prior to `with`, the whole block starting from the `with` statement up until the end of the scope becomes the result of the outer block, as if `return` was called instead of `with`. This object corresponds to the operations performed in the block, or their result, in a manner defined by the workflow. Additionally, since there is no requirement that the code following `with` is executed at the point the result is created, it is not possible to have any additional statements following the whole block containing the `with` statement, unless the inner block is properly terminated. A `with` block also cannot be in a `try` block (or an implicit `try` created by `use`) because its effect cannot be observed from within the workflow. To bypass these restrictions and make returning explicit, `return inline do with` can be used to open a new isolated block as the returned expression, or one of the other combining keywords can be used.
 * The `follow with` statement combines both `follow` and `with` into a statement that can serve as a shorthand for `follow inline do with`, i.e. executes the rest of the block in the requested workflow, but continues the original code when it finishes. This has the benefit of exposing any side effects and flow control from inside of the computation block to the outside ‒ using `return`, `break`, or `continue` affects the enclosing blocks naturally. Use of this statement is possible only when the outer workflow supports `follow` on the wrapper type of the inner workflow, and safe only if it guarantees the code will be executed fully before execution moves to the remaining code.
 * The `yield with` statement is a combination of `yield..` and `with`, i.e. it executes `yield..` in the outer computation, taking the object produced by the inner computation. It has otherwise the same guarantees and requirements as `follow with`.
+
+### Examples
+The following two pieces of code are equivalent and illustrate the semantics of `with`:
+```vb
+function messages()
+  echo "Before"
+  with async
+  echo "Start"
+  follow Async.Sleep(1000)
+  echo "After 1 second"
+  follow Async.Sleep(2000)
+  echo "After 2 seconds"
+end
+```
+```vb
+function messages()
+  echo "Before"
+  return inline do with async
+    echo "Start"
+    follow Async.Sleep(1000)
+    echo "After 1 second"
+    follow Async.Sleep(2000)
+    echo "After 2 seconds"
+  end
+end
+```
+<details>
+  <summary>F# source</summary>
+
+```fs
+let messages() =
+  printfn "Before"
+  async { 
+    printfn "Start"
+    let! () = Async.Sleep(1000)
+    printfn "After 1 second"
+    let! () = Async.Sleep(2000)
+    printfn "After 2 seconds"
+    return ()
+  }
+```
+
+</details>
+
+Up until `with`, the function's body proceeds as usual and evaluates immediately. The `with` statement forms a boundary between the previous code and the code "inside" the computation, leaving it up to the consumer of the function to observe the effects of the code inside the computation (especially if it is lazily evaluated). For this reason, `try` and `use` around `with` is explicitly prohibited, since it cannot take the inside code into account:
+```vb
+function messages()
+  try
+    with async
+    follow Async.Sleep(1000)
+    throw "Error"
+  finally
+    echo "Done"
+  end
+end
+```
+Since `with` has `return` semantics, the `try`/`finally` block would only enclose the `return`, printing "Done" immediately. To prevent mistakes like this, such constructions are prohibited ‒ it is best to place `with` immediately at the start of the function (even on the same line, e.g. `function f() with async`) so that these issues are not encountered.
+
+For similar reasons, escaping a computation to normal code is prohibited:
+```vb
+function f(a)
+  if a then
+    with async
+    follow Async.Sleep(1000)
+  end
+  echo "Done"
+end
+```
+This code is conditionally entering the `async` workflow, but after the `if` block, it would "escape" the workflow. This is not possible in general ‒ the other branch still needs to produce an `Async<>` value, but even if it could somehow, there is a high chance the semantics will be incorrect. In such a case, `return inline do` should be used instead if this outcome is desirable.
