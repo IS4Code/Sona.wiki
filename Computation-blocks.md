@@ -159,4 +159,19 @@ function f(a)
   echo "Done"
 end
 ```
-This code is conditionally entering the `async` workflow, but after the `if` block, it would "escape" the workflow. This is not possible in general ‒ the other branch still needs to produce an `Async<>` value, but even if it could somehow, there is a high chance the semantics will be incorrect. In such a case, `return inline do` should be used instead if this outcome is desirable.
+This code is conditionally entering the `async` workflow, but after the `if` block, it would "escape" the workflow. This is not possible in general ‒ the other branch still needs to produce an `Async<>` value, but even if it could somehow, there is a high chance the semantics will be incorrect. In such a case, `return inline do` must be used instead if this outcome is desirable.
+
+### Collections
+
+The `with` statement is also recognized as the first part of a sequence expression (`{`…`}`), with the semantics equivalent to a combination of the usual `with` statement and sequence expressions. This can be used to form a sequence of a particular concrete type, for example (using the [`taskSeq`](https://www.nuget.org/packages/FSharp.Control.TaskSeq) implementation), these two code pieces are equivalent:
+```vb
+return { with taskSeq; 1, 2, 3 }
+```
+```vb
+return inline do
+  with.. taskSeq
+  yield 1
+  yield 2
+  yield 3
+end
+```
