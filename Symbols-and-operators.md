@@ -206,7 +206,7 @@ Conversion operators transform one value into another using one of the several b
 * `some` transforms a value of type `T` to type `T?`, creating an instance of an option type that holds the value.
 * `follow` extracts the raw value from a monadic type by performing the corresponding "bind" operation on it. It is a pseudo-operator, only usable in some contexts.
 
-These operators may also be decorated with a generic argument inside `<…>`, to aid in type-directing the operation. For example, `some<int>(x)`, `some x as int?`, and `some(x as int)` are all equivalent. The argument generally expresses the type of the result, with the exception of `some` (contains only element type the option is constructed from) and `unit` (contains only the unit, since the underlying type is the same).
+These operators may also be decorated with a generic argument inside `<…>`, to aid in type-directing the operation. For example, `some<int>(x)`, `some x as int?`, and `some(x as int)` are all equivalent. The argument generally expresses the type of the result, with the exception of `some` (contains only the element type of the option) and `unit` (contains only the unit, since the underlying type is the same).
 
 A [named type](Built‐in-types#named-types) may also be used in this context, to attempt a conversion to that type, with these special cases:
 * `object` boxes the value (casts it to `object`), equivalent to calling `box`.
