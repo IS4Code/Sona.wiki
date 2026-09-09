@@ -71,7 +71,7 @@ The following table lists all existing operators, from the lowest precedence to 
 </tr>
 <tr>
 <th>Conversion/construction</th>
-<th colspan="4"><code>new</code>, <code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>unit</code>, <code>implicit</code>, <code>explicit</code>, <a href="Built‐in-types#named-types">type conversions</a></th>
+<th colspan="4"><code>new</code>, <code>some</code>, <code>widen</code>, <code>narrow</code>, <code>follow</code>, <code>enum</code>,<br><code>unit&lt;…&gt;</code>, <code>implicit</code>, <code>explicit</code>, <a href="Built‐in-types#named-types">type conversions</a></th>
 <td rowspan="3"><i>Not applicable</i>***</td>
 </tr>
 <tr>
@@ -199,14 +199,14 @@ Conversion operators transform one value into another using one of the several b
 * `widen` casts an object to a less derived type (base class or implemented interface). The compiler ensures this conversion is valid.
 * `narrow` casts an object to a more derived type. This conversion may fail at run-time if the object is not compatible with the type.
 * `enum` converts between an enum value and its underlying type. If used with a string argument, it also attempts to parse it to the enum type. This conversion does not check if the value is actually defined by the enum type ‒ use [`Enum.IsDefined`](https://learn.microsoft.com/cs-cz/dotnet/api/system.enum.isdefined) instead.
-* `unit` changes the unit of measurement of the value, without affecting the numeric value itself.
+* `unit<…>` changes the unit of measurement of the value, without affecting the numeric value itself. `unit<1>` removes the unit.
 * `implicit` invokes the implicit conversion operator to perform the conversion. This operator should generally not fail.
 * `explicit` invokes the explicit conversion operator. This operation may result in a user-generated exception.
 * `new` invokes the constructor on the target type, using the value as its sole argument.
 * `some` transforms a value of type `T` to type `T?`, creating an instance of an option type that holds the value.
 * `follow` extracts the raw value from a monadic type by performing the corresponding "bind" operation on it. It is a pseudo-operator, only usable in some contexts.
 
-These operators may also be decorated with a generic argument inside `<…>`, to aid in type-directing the operation. For example, `some<int>(x)`, `some x as int?`, and `some(x as int)` are all equivalent. The argument generally expresses the type of the result, with the exception of `some` (contains only the element type of the option) and `unit` (contains only the unit, since the underlying type is the same).
+These operators may also be decorated with a generic argument inside `<…>`, to aid in type-directing the operation. For example, `some<int>(x)`, `some x as int?`, and `some(x as int)` are all equivalent. The argument generally expresses the type of the result, with the exception of `some` (contains only the element type of the option) and `unit<…>` (contains only the unit, since the underlying type is the same). In the case of `unit<…>`, the `<…>` is necessary to distinguish it from the nullary operator, but the generic argument may be empty to infer it from the target.
 
 A [named type](Built‐in-types#named-types) may also be used in this context, to attempt a conversion to that type, with these special cases:
 * `object` boxes the value (casts it to `object`), equivalent to calling `box`.
