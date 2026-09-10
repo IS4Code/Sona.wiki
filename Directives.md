@@ -133,6 +133,8 @@ recursive_pragma:
 
 `#pragma recursive` changes the semantics of all [variable bindings](Declarations#Variables) to be able to refer to the newly bound variables from within the expressions that initialize them.
 
+Many standard variable bindings are prohibited under `#pragma recursive` on the basis that such constructs are either non-sensible, confusing, or difficult to implement properly with not much value: `if let`/`while let`, `use` bindings, and bindings initialized with `follow`.
+
 ### `forwardref`
 ```antlr
 forwardref_pragma:
