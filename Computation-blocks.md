@@ -37,10 +37,7 @@ There is no guarantee that any remaining code after `follow` executes immediatel
 ### Syntax
 ```antlr
 follow_statement:
-  'follow' expression;
-
-follow_discard_statement:
-  'follow' member_expression '!';
+  'follow' (expression | member_expression '!') (',' (expression | member_expression '!'))*;
 
 follow_expression:
   'follow' unary_expression;
@@ -49,9 +46,10 @@ follow_expression:
 Each version of `follow` is used for a different purpose:
 * As a simple statement, the unwrapped value must be of type `unit`. This is analogous to an asynchronous operation with no direct result, or an option type indicating the presence of a value but not necessarily the value itself, and so on.
 * When the statement is followed by `!` (if operators are necessary, the expression must be in parentheses), the result of the operation is explicitly discarded, even if it is non-`unit`.
+* The statement form allows multiple operands, but only when the workflow supports binding to multiple computations at once.
 * As an expression, this pseudo-operator is usable only:
   * As the immediate argument of `return`, `yield`, `yield return`, or `continue`.
-  * As the immediately assigned value in an assignment statement, variable declaration, [`if let`](Control-statements#if) or [`while let`](Control-statements#while). If multiple variables are declared in a single statement, all of their initialisation expressions must use `follow`.
+  * As the immediately assigned value in an assignment statement, variable declaration, [`if let`](Control-statements#if) or [`while let`](Control-statements#while).
   * As an element in a collection construction with a builder.
   * As the condition in `if`, `while`, or `repeat…until`, the tested value in `switch`, and the collection in `for…in`. In most of these situations, the support is just syntactic sugar over assigning the value first to a variable and then using it.
 
