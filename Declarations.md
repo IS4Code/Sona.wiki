@@ -324,9 +324,13 @@ let nonZeroTest = case NonZero?
 
 If the case function is a member of a package, its name is put after the `case` keyword, such as `case Patterns.NonZero?`.
 
+## Namespaces
+
+Namespaces are loose groupings of types into purpose areas. Entities in a namespace may be referenced using either a fully-qualified name (such as `System.Text.StringBuilder` or by importing any of the namespaces that contain it and using the local name (such as `Text.StringBuilder`).
+
 ## Packages
 
-Packages are isolated groupings of code elements (types, functions, and variables) with deterministic initialization.
+Packages are isolated groupings of code elements (types, functions, and variables) with deterministic initialization. They have the same outward usage as namespaces, but are defined at single point in the program and may not be redefined.
 
 ### Syntax
 
@@ -337,4 +341,4 @@ package_declaration:
   'end';
 ```
 
-The `package` keyword is followed by the name of the new package and its contents, including arbitrary statements or declarations.
+The `package` keyword is followed by the name of the new package and its contents, including arbitrary statements or declarations (even top-level statements such as `import`).
