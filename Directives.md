@@ -16,7 +16,7 @@ Note that while the directive syntax resembles that used by the preprocessor in 
 
 Inside the attribute syntax, using any sorts of parentheses (`(…)`, `[…]`, `{…}`) reverts back to the usual parsing rules within the parentheses, allowing newlines and insignificant whitespace as if outside the attribute. Additionally, a line ending with a comma (`,`) extends the directive to the next line.
 
-## Namespace and package directive
+## Namespace and package
 
 The `#namespace` and `#package` directives are necessary for scripts that define entities that are referenced from other scripts. They must be used before any other statement and define the kind of the file.
 
