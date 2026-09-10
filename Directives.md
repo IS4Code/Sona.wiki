@@ -16,6 +16,23 @@ Note that while the directive syntax resembles that used by the preprocessor in 
 
 Inside the attribute syntax, using any sorts of parentheses (`(…)`, `[…]`, `{…}`) reverts back to the usual parsing rules within the parentheses, allowing newlines and insignificant whitespace as if outside the attribute. Additionally, a line ending with a comma (`,`) extends the directive to the next line.
 
+## Namespace and package directive
+
+The `#namespace` and `#package` directives are necessary for scripts that define entities that are referenced from other scripts. They must be used before any other statement and define the kind of the file.
+
+```antlr
+namespace_directive:
+  '#namespace' (name)?;
+
+package_directive:
+  '#package' name;
+```
+
+* `#namespace` indicates the code section defines contents of a given [namespace](Declarations#namespaces) (the global namespace if the name is omitted). Multiple such sections may be defined in a single file.
+* `#package` puts the contents of the script into a single package with the given fully-qualified name. Additional `#package` or `#namespace` sections are not permitted.
+
+The effect of `import` statements is scoped locally to these sections. Prior use of `#pragma forwardref` affects both these directives.
+
 ## Inline source
 
 [Inline source code](Inline-source-code) can be embedded using `#inline`. It can be used as a stand-alone statement, expression, type, or pattern, to insert a piece of F# code in its place, up until `#endinline`.
