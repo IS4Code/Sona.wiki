@@ -175,3 +175,34 @@ return inline do
   yield 3
 end
 ```
+
+## Workflows
+
+Several pre-existing builders are exposed to be used as specialized workflows.
+
+### Single-valued
+These workflows do not have any sensible implementation of `yield`.
+
+* `option` ‒ operates on the reference type `option<>` type. Binding on a non-existent value exits early.
+* `voption` ‒ operates on the value type `voption<>` type (the default), with the same flow semantics.
+* `result<TError>` ‒ operates on the `Result<, TError>` type. Binding on an error result exits early with the error.
+* `errorResult<TResult>` ‒ operates on the `Result<TResult,>` type. The flow semantics are inverted: early exit happens only on success values, which can be perceived as providing fallback in case of different error conditions (with the roles of `Result<,>`'s states swapped).
+* `immediate` ‒ an intentionally bare workflow that provides no sensible `follow` implementation.
+* `delayed` ‒ a simple derivation of `immediate` that builds a function that runs the code instead.
+* `global` ‒ the global builder, with trivial `follow` support for many computation types.
+* `parallel` ‒ a similar derivation that offers a parallelized implementation of `for`. Code that is not parallelizable produces a compile-time error.
+* `parallelOptions(options)` ‒ a parameterized workflow using an instance of [`System.Threading.Tasks.ParallelOptions`](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.paralleloptions).
+
+### Sequence-like
+These workflows do not have any sensible implementation of `return`.
+
+* `sequence` ‒ builds a sequence, similarly to creating a normal collection or using `with..()`, but using a dedicated builder, which might be useful for parameterized builders.
+* `sequenceVia(builder)` ‒ builds a universal sequence, a sequence where transitions from one elements to the next are computations themselves.
+* `list<T>` ‒ builds a `list<T>` out of yielded elements.
+* `array<T>` ‒ builds a single-dimensional array out of yielded elements.
+* `stringBuilder` ‒ builds a `string` out of individual yielded chunks. The yielded values are processed as if they were calls to `Append`.
+
+### Hybrid
+These workflows support both `yield` and `return`, with different semantics.
+
+* `coroutine` ‒ builds a [coroutine](Coroutines), a resumable piece of execution.
